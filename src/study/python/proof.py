@@ -1,16 +1,23 @@
-def manage_list(list1, element_to_append, index_to_remove):
-    # Escribe el código aquí
-    list1.append(element_to_append)
-    lenght = len(list1)
-    if index_to_remove < lenght:
-        list1.pop(index_to_remove)
-    new_lenght = len(list1)
-    if new_lenght > 3:
-        return "The list has more than 3 elements"
-    else:
-        return "The list has 3 or fewer elements"
+numbers = {10, 20, 30, 40 ,50}
+numbers.discard(35)
+popped_element = numbers.pop()
+print(popped_element)
+numbers.clear()
+print(numbers)
 
-print(manage_list([1,2,3],4,0))
+# def manage_list(list1, element_to_append, index_to_remove):
+#     # Escribe el código aquí
+#     list1.append(element_to_append)
+#     lenght = len(list1)
+#     if index_to_remove < lenght:
+#         list1.pop(index_to_remove)
+#     new_lenght = len(list1)
+#     if new_lenght > 3:
+#         return "The list has more than 3 elements"
+#     else:
+#         return "The list has 3 or fewer elements"
+
+# print(manage_list([1,2,3],4,0))
 
 # def compare_strings(str1: str, str2: str):
 #     # Escribe el código aquí
