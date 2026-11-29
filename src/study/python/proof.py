@@ -1,9 +1,50 @@
-numbers = {10, 20, 30, 40 ,50}
-numbers.discard(35)
-popped_element = numbers.pop()
-print(popped_element)
-numbers.clear()
-print(numbers)
+def check_sets(set1, set2):
+    # Comprueba si set1 es un subconjunto de set2
+    is_subset = set1 <= set2
+
+    # Comprueba si set2 es un superconjunto de set1
+    is_superset = set2 >= set1
+
+    # Comprueba si set1 es un subconjunto propio de set2
+    is_proper_subset = set1 < set2
+
+    # Comprueba si set2 es un superconjunto propio de set1
+    is_proper_superset = set2 > set1
+
+    # Devuelve un diccionario que contiene los resultados
+    return {
+        "is_subset": is_subset,
+        "is_superset": is_superset,
+        "is_proper_subset": is_proper_subset,
+        "is_proper_superset": is_proper_superset
+    }
+
+print(check_sets({1,2}, {1,2,3,4}))
+
+# region1 = eval(input())
+# region2 = eval(input())
+# region3 = eval(input())
+
+# shared_treasures = region1 & region2 & region3
+# unique_treasures_region1 = region1 - region2 -region3
+# all_treasures = region1 | region2 | region3
+# exclusive_treasures = (
+#     (region1 - region2 - region3)
+#     .union(region2 - region1 - region3)
+#     .union(region3 - region1 - region2)
+# )
+
+# print("Shared treasures:", sorted(list(shared_treasures)))
+# print("Unique treasures in region1:", sorted(list(unique_treasures_region1)))
+# print("All treasures:", sorted(list(all_treasures)))
+# print("Exclusive treasures:", sorted(list(exclusive_treasures)))
+
+# numbers = {10, 20, 30, 40 ,50}
+# numbers.discard(35)
+# popped_element = numbers.pop()
+# print(popped_element)
+# numbers.clear()
+# print(numbers)
 
 # def manage_list(list1, element_to_append, index_to_remove):
 #     # Escribe el código aquí
