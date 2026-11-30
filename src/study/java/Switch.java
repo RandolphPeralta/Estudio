@@ -1,0 +1,15 @@
+public class Switch {
+    public static void main(String args[]){
+        String bebida = "Agua";
+
+        switch (bebida) {
+            case "Bebida":
+                System.out.println("Saludable");
+                break;
+        
+            default:
+                break;
+            }
+    }
+    
+}
