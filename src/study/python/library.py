@@ -71,7 +71,7 @@ class IUpdate(ISave[T]):
 # from abc import abstractmethod
 # from domain.interfaces.update import IUpdate
 
-class IAdditionalAction(IUpdate[T]):
+class IPersistence(IUpdate[T]):
 
     @abstractmethod
     def findbyid(self, id: str) -> list[T]:
@@ -121,11 +121,11 @@ class IApprobation(ABC, Generic[T]):
 
 # from typing import Generic, TypeVar
 
-# from domain.interfaces.additional_action import IAdditionalAction
+# from domain.interfaces.additional_action import IPersistence
 
 # T = TypeVar("T")
 
-class MemoryRAM(IAdditionalAction[T], Generic[T]):
+class MemoryRAM(IPersistence[T], Generic[T]):
 
     def __init__(self):
         self.memory: list[T] = []
@@ -185,7 +185,7 @@ class Approbation(IApprobation):
         return True
 
 # from typing import Generic, TypeVar
-# from domain.interfaces.additional_action import IAdditionalAction
+# from domain.interfaces.additional_action import IPersistence
 # from domain.interfaces.approbation import IApprobation
 # from domain.interfaces.service import IService
 
@@ -196,7 +196,7 @@ class Service(IService[T], Generic[T]):
 
     def __init__(
         self,
-        repository: IAdditionalAction[T],
+        repository: IPersistence[T],
         approbator: IApprobation[T]
     ):
         self.repository = repository
