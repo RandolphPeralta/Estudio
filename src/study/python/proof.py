@@ -14,13 +14,83 @@ def add_grade(name: str, grade: int):
         student_records[f"{name}"]["grades"].add(grade)
         print(f"Grade {grade} added for student '{name}'.")
 
+def is_enrolled(name: str, course: str):
+    if name not in student_records:
+        print(f"Student '{name}' not found.")
+        return False
+    else:
+        if course in student_records[f"{name}"]["courses"]:
+            return True
+        else:
+            return False
+
+def calculate_average_grade(name: str):
+    if name not in student_records:
+        print(f"Student '{name}' not found.")
+        return None
+    else:
+        lenght_grades = len(list(student_records[f"{name}"]["grades"]))
+        if lenght_grades == 0:
+            return 0
+        else:
+            count = 0
+            for grade in student_records[f"{name}"]["grades"]:
+                count += grade
+            return count/lenght_grades
+
+def list_students_by_course(course: str):
+    students = []
+
+    for name, data in student_records.items():
+        if course in data["courses"]:
+            students.append(name)
+
+    return students
+
+def filter_top_students(threshold: float):
+    top_students = []
+
+    for name in student_records:
+        average = calculate_average_grade(name)
+        if average > threshold:
+            top_students.append(name)
+
+    return top_students
+    
 add_student("Alice", 20, ["Math", "Physics"])
-add_student("Bob", 22, ["Biology", "Chemistry"])
+add_student("Bob", 22, ["Math", "Biology"])
+add_student("Diana", 23, ["Chemistry", "Physics"])
 add_grade("Alice", 90)
 add_grade("Alice", 85)
 add_grade("Bob", 75)
-add_grade("Charlie", 80)  # Non-existent student
-print(student_records)
+add_grade("Diana", 95)
+print(filter_top_students(80))  # Debería devolver ["Alice", "Diana"]
+print(filter_top_students(90))  # Debería devolver ["Diana"]
+print(filter_top_students(100))  # Debería devolver una lista vacía
+
+# student_records = {}
+
+# def add_student(name: str, age: int, courses: list[str]):
+#     if name in student_records:
+#         print(f"Student '{name}' already exists.")
+#     else:
+#         student_records[f"{name}"] = {"age": age, "grades": set(), "courses": set(courses)}
+#         print(f"Student '{name}' added successfully.")
+
+# def add_grade(name: str, grade: int):
+#     if name not in student_records:
+#         print(f"Student '{name}' not found.")
+#     else:
+#         student_records[f"{name}"]["grades"].add(grade)
+#         print(f"Grade {grade} added for student '{name}'.")
+
+# add_student("Alice", 20, ["Math", "Physics"])
+# add_student("Bob", 22, ["Biology", "Chemistry"])
+# add_grade("Alice", 90)
+# add_grade("Alice", 85)
+# add_grade("Bob", 75)
+# add_grade("Charlie", 80)  # Non-existent student
+# print(student_records)
 
 # # Leer la entrada para los tres partidos
 # match1 = eval(input())
