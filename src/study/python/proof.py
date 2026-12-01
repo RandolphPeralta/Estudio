@@ -1,29 +1,53 @@
-# Leer la entrada para los tres partidos
-match1 = eval(input())
-match2 = eval(input())
-match3 = eval(input())
+student_records = {}
 
-# 1. Encontrar jugadores que participaron en los tres partidos
-players_in_all_matches = match1 & match2 & match3
+def add_student(name: str, age: int, courses: list[str]):
+    if name in student_records:
+        print(f"Student '{name}' already exists.")
+    else:
+        student_records[f"{name}"] = {"age": age, "grades": set(), "courses": set(courses)}
+        print(f"Student '{name}' added successfully.")
 
-# 2. Encontrar jugadores que participaron en exactamente dos partidos
-players_in_two_matches = ((match1 & match2) | (match1 & match3) | (match2 & match3)) - players_in_all_matches
+def add_grade(name: str, grade: int):
+    if name not in student_records:
+        print(f"Student '{name}' not found.")
+    else:
+        student_records[f"{name}"]["grades"].add(grade)
+        print(f"Grade {grade} added for student '{name}'.")
 
-# 3. Encontrar jugadores que participaron en un solo partido
-players_in_one_match = (match1 ^ match2 ^ match3) - players_in_all_matches
+add_student("Alice", 20, ["Math", "Physics"])
+add_student("Bob", 22, ["Biology", "Chemistry"])
+add_grade("Alice", 90)
+add_grade("Alice", 85)
+add_grade("Bob", 75)
+add_grade("Charlie", 80)  # Non-existent student
+print(student_records)
 
-# 4. Contar el total de jugadores únicos
-total_unique_players = len(match1 | match2 | match3)
+# # Leer la entrada para los tres partidos
+# match1 = eval(input())
+# match2 = eval(input())
+# match3 = eval(input())
 
-# 5. Encontrar jugadores solo en el Partido 1
-players_in_match1_only = match1 - (match2 | match3)
+# # 1. Encontrar jugadores que participaron en los tres partidos
+# players_in_all_matches = match1 & match2 & match3
 
-# Imprimir los resultados en el formato especificado
-print(f"Players in all matches: {sorted(list(players_in_all_matches))}")
-print(f"Players in exactly two matches: {sorted(list(players_in_two_matches))}")
-print(f"Players in only one match: {sorted(list(players_in_one_match))}")
-print(f"Total unique players: {total_unique_players}")
-print(f"Players in Match 1 only: {sorted(list(players_in_match1_only))}")
+# # 2. Encontrar jugadores que participaron en exactamente dos partidos
+# players_in_two_matches = ((match1 & match2) | (match1 & match3) | (match2 & match3)) - players_in_all_matches
+
+# # 3. Encontrar jugadores que participaron en un solo partido
+# players_in_one_match = (match1 ^ match2 ^ match3) - players_in_all_matches
+
+# # 4. Contar el total de jugadores únicos
+# total_unique_players = len(match1 | match2 | match3)
+
+# # 5. Encontrar jugadores solo en el Partido 1
+# players_in_match1_only = match1 - (match2 | match3)
+
+# # Imprimir los resultados en el formato especificado
+# print(f"Players in all matches: {sorted(list(players_in_all_matches))}")
+# print(f"Players in exactly two matches: {sorted(list(players_in_two_matches))}")
+# print(f"Players in only one match: {sorted(list(players_in_one_match))}")
+# print(f"Total unique players: {total_unique_players}")
+# print(f"Players in Match 1 only: {sorted(list(players_in_match1_only))}")
 
 #--------------
 
