@@ -8,6 +8,7 @@ public class Switch {
                 break;
         
             default:
+                System.err.println("No es una bebida");
                 break;
             }
     }
