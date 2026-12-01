@@ -1,25 +1,54 @@
-def check_sets(set1, set2):
-    # Comprueba si set1 es un subconjunto de set2
-    is_subset = set1 <= set2
+# Leer la entrada para los tres partidos
+match1 = eval(input())
+match2 = eval(input())
+match3 = eval(input())
 
-    # Comprueba si set2 es un superconjunto de set1
-    is_superset = set2 >= set1
+# 1. Encontrar jugadores que participaron en los tres partidos
+players_in_all_matches = match1 & match2 & match3
 
-    # Comprueba si set1 es un subconjunto propio de set2
-    is_proper_subset = set1 < set2
+# 2. Encontrar jugadores que participaron en exactamente dos partidos
+players_in_two_matches = ((match1 & match2) | (match1 & match3) | (match2 & match3)) - players_in_all_matches
 
-    # Comprueba si set2 es un superconjunto propio de set1
-    is_proper_superset = set2 > set1
+# 3. Encontrar jugadores que participaron en un solo partido
+players_in_one_match = (match1 ^ match2 ^ match3) - players_in_all_matches
 
-    # Devuelve un diccionario que contiene los resultados
-    return {
-        "is_subset": is_subset,
-        "is_superset": is_superset,
-        "is_proper_subset": is_proper_subset,
-        "is_proper_superset": is_proper_superset
-    }
+# 4. Contar el total de jugadores únicos
+total_unique_players = len(match1 | match2 | match3)
 
-print(check_sets({1,2}, {1,2,3,4}))
+# 5. Encontrar jugadores solo en el Partido 1
+players_in_match1_only = match1 - (match2 | match3)
+
+# Imprimir los resultados en el formato especificado
+print(f"Players in all matches: {sorted(list(players_in_all_matches))}")
+print(f"Players in exactly two matches: {sorted(list(players_in_two_matches))}")
+print(f"Players in only one match: {sorted(list(players_in_one_match))}")
+print(f"Total unique players: {total_unique_players}")
+print(f"Players in Match 1 only: {sorted(list(players_in_match1_only))}")
+
+#--------------
+
+# def check_sets(set1, set2):
+#     # Comprueba si set1 es un subconjunto de set2
+#     is_subset = set1 <= set2
+
+#     # Comprueba si set2 es un superconjunto de set1
+#     is_superset = set2 >= set1
+
+#     # Comprueba si set1 es un subconjunto propio de set2
+#     is_proper_subset = set1 < set2
+
+#     # Comprueba si set2 es un superconjunto propio de set1
+#     is_proper_superset = set2 > set1
+
+#     # Devuelve un diccionario que contiene los resultados
+#     return {
+#         "is_subset": is_subset,
+#         "is_superset": is_superset,
+#         "is_proper_subset": is_proper_subset,
+#         "is_proper_superset": is_proper_superset
+#     }
+
+# print(check_sets({1,2}, {1,2,3,4}))
 
 # region1 = eval(input())
 # region2 = eval(input())
