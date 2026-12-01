@@ -6,7 +6,10 @@ public class Switch {
             case "Bebida":
                 System.out.println("Saludable");
                 break;
-        
+            case "Gaseosa":
+                System.out.println("Gaseosa");
+                break;
+                
             default:
                 System.err.println("No es una bebida");
                 break;
