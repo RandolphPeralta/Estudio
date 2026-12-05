@@ -1,28 +1,36 @@
-def analyze_grades(grades):
+def get_word_lengths(words):
     # Escribe el código aquí
-    if not grades:
-        return None
-    ratings = grades.values()
-    average = sum(ratings)/len(ratings)
-    lowest = min(ratings)
-    top_student = max(grades, key=grades.get)
-    highest = grades[top_student]
-    bottom_student = min(grades, key=grades.get)
+    lengt_word = [len(word) for word in words]
+    return (lengt_word)
+
+print(get_word_lengths(["python", "list", "comprehension", "challenge"]))
+
+# def analyze_grades(grades):
+#     # Escribe el código aquí
+#     if not grades:
+#         return None
+#     ratings = grades.values()
+#     average = sum(ratings)/len(ratings)
+#     lowest = min(ratings)
+#     top_student = max(grades, key=grades.get)
+#     highest = grades[top_student]
+#     bottom_student = min(grades, key=grades.get)
     
-    return {
-        "average": average,
-        "highest": highest,
-        "lowest": lowest,
-        "top_student": top_student,
-        "bottom_student": bottom_student
-    }
+#     return {
+#         "average": average,
+#         "highest": highest,
+#         "lowest": lowest,
+#         "top_student": top_student,
+#         "bottom_student": bottom_student
+#     }
 
 
-# Prueba la función
-student_grades = {'Alice': 85, 'Bob': 92, 'Charlie': 78, 'David': 95, 'Eve': 88}
-result = analyze_grades(student_grades)
-print(result)
+# # Prueba la función
+# student_grades = {'Alice': 85, 'Bob': 92, 'Charlie': 78, 'David': 95, 'Eve': 88}
+# result = analyze_grades(student_grades)
+# print(result)
 
+#---------------------------------
 # student_records = {}
 
 # def add_student(name: str, age: int, courses: list[str]):
