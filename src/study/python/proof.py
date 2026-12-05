@@ -1,9 +1,62 @@
-def get_word_lengths(words):
-    # Escribe el código aquí
-    lengt_word = [len(word) for word in words]
-    return (lengt_word)
+def elements_of_freedom(elements):
+    # Tu solución aquí
+    
+    # Paso 1: Filtrar elementos con longitud >= 5
+    elements_with_lenght_minor_5 = [element for element in elements if len(element)>=5]
+    # Paso 2: Convertir los elementos filtrados a mayúsculas
+    elements_uppercase = [element.upper() for element in elements_with_lenght_minor_5]
+    # Paso 3: Crear una lista de elementos únicos
+    unique_elements = list(set(elements_uppercase))
+    
+    # Paso 4: Devolver el resultado final
+    return unique_elements
+    #HAY QUE CORREGIRLO
+print(elements_of_freedom(["apple", "banana", "cherry", "date", "apple", "banana", "grape", "fig"]))
 
-print(get_word_lengths(["python", "list", "comprehension", "challenge"]))
+# def house_of_lists(list_of_lists):
+#     # Escribe el código aquí
+#     list_minor_50 = [list_minor for list_minor in list_of_lists if sum(list_minor)<=50]
+#     new_list_minor_5 = [num for inner in list_minor_50 for num in inner]
+#     new_list = [number for number in new_list_minor_5 if number<5]
+#     return new_list
+
+# print(house_of_lists([[10, 20, 30], [1, 2, 3], [5, 50, 5], [0, 3, 6, 9]]))
+
+# outer = [[1, 2], [3, 4], [5, 6]]
+# flat = [num for inner in outer for num in inner]
+# print(flat)
+# # Output: [1, 2, 3, 4, 5, 6]
+
+# def sum_positive_evens(numbers):
+#     # Escribe el código aquí
+#     return sum([number for number in numbers if number%2==0 and number>0])
+
+# print(sum_positive_evens([-10, -5, 0, 2, 4, 7, 10, 12]))
+
+# numbers = [1, 2, 3, 4, 5]
+# sum_of_squares = sum([n * n for n in numbers])
+# print(sum_of_squares)
+# # Salida: 55
+
+# numbers = [-3, -1, 0, 1, 3]
+# min_absolute = min([abs(n) for n in numbers])
+# print(min_absolute)
+# # Salida: 0
+
+# numbers = [1, 2, 3, 4, 5, 6]
+# max_even = max([n for n in numbers if n % 2 == 0])
+# print(max_even)
+# # Salida: 6
+
+#-----------------------
+# def get_word_lengths(words):
+#     # Escribe el código aquí
+#     lengt_word = [len(word) for word in words]
+#     return (lengt_word)
+
+# print(get_word_lengths(["python", "list", "comprehension", "challenge"]))
+
+#--------------------------
 
 # def analyze_grades(grades):
 #     # Escribe el código aquí
