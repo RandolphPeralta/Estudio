@@ -1,18 +1,26 @@
-def elements_of_freedom(elements):
-    # Tu solución aquí
-    
-    # Paso 1: Filtrar elementos con longitud >= 5
-    elements_with_lenght_minor_5 = [element for element in elements if len(element)>=5]
-    # Paso 2: Convertir los elementos filtrados a mayúsculas
-    elements_uppercase = [element.upper() for element in elements_with_lenght_minor_5]
-    # Paso 3: Crear una lista de elementos únicos
-    unique_elements = sorted(list(set(elements_uppercase)))
-    
-    # Paso 4: Devolver el resultado final
-    return unique_elements
-    #HAY QUE CORREGIRLO
-print(elements_of_freedom(["apple", "banana", "cherry", "date", "apple", "banana", "grape", "fig"]))
+add = lambda x, y: x + y
+result = add(5, 3)
+print(result)
+print(add(1,2))
+# Salida: 8
 
+#-----------------------------------
+# def elements_of_freedom(elements):
+#     # Tu solución aquí
+    
+#     # Paso 1: Filtrar elementos con longitud >= 5
+#     elements_with_lenght_minor_5 = [element for element in elements if len(element)>=5]
+#     # Paso 2: Convertir los elementos filtrados a mayúsculas
+#     elements_uppercase = [element.upper() for element in elements_with_lenght_minor_5]
+#     # Paso 3: Crear una lista de elementos únicos
+#     unique_elements = sorted(list(set(elements_uppercase)))
+    
+#     # Paso 4: Devolver el resultado final
+#     return unique_elements
+#     #HAY QUE CORREGIRLO
+# print(elements_of_freedom(["apple", "banana", "cherry", "date", "apple", "banana", "grape", "fig"]))
+
+#-------------------------------
 # def house_of_lists(list_of_lists):
 #     # Escribe el código aquí
 #     list_minor_50 = [list_minor for list_minor in list_of_lists if sum(list_minor)<=50]
