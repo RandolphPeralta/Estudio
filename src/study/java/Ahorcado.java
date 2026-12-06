@@ -15,11 +15,48 @@ public class Ahorcado {
         // Arreglos:
         char[] letrasAdivinadas = new char[palabraSecreta.length()];
 
+        // Estructura de control: iteractiva (Bucle)
         for (int i = 0; i < letrasAdivinadas.length; i++) {
             letrasAdivinadas[i] = '_';
-            System.out.println(letrasAdivinadas[i]);
         }
 
+        // Estructura de control: iteractiva (Bucle)
+        while (!palabraAdivinada && intentos < intentosMaximos) {
+                                                                //Esto se usa cuando tenemos una palabra chars
+            System.out.println("Palabra a adivinar: " + String.valueOf(letrasAdivinadas));
+            
+            System.out.println("Introduce una letra, por favor");
+            
+            // Usamos la clase scanner para pedir una letra
+            char letra = Character.toLowerCase(scanner.next().charAt((0)));
+
+            boolean letraCorrecta = false;
+
+            // Estructura de control: Iterativa (Bucle)
+            for (int i = 0; i < palabraSecreta.length(); i++) {
+                //Estructura de control: condicional
+                if(palabraSecreta.charAt(i) == letra){
+                    letrasAdivinadas[i] = letra;
+                    letraCorrecta = true;
+                }
+            }
+
+            if (!letraCorrecta){
+                intentos++;
+                System.out.println("¡Incorrecto! te quedan " + (intentosMaximos - intentos) + " intentos.");
+            }
+
+            if (String.valueOf(letrasAdivinadas).equals(palabraSecreta)) {
+                palabraAdivinada = true;
+                System.out.println("¡Felicidades, has adivinado la palabra secreta: " + palabraSecreta);
+            }
+        }
+
+        if (!palabraAdivinada) {
+            System.out.println("Que pena te has quedado sin intentos! GAME OVER");
+        }
+
+        
         scanner.close();
     }
 }
