@@ -6,7 +6,7 @@ def elements_of_freedom(elements):
     # Paso 2: Convertir los elementos filtrados a mayúsculas
     elements_uppercase = [element.upper() for element in elements_with_lenght_minor_5]
     # Paso 3: Crear una lista de elementos únicos
-    unique_elements = list(set(elements_uppercase))
+    unique_elements = sorted(list(set(elements_uppercase)))
     
     # Paso 4: Devolver el resultado final
     return unique_elements
