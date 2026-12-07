@@ -1,8 +1,59 @@
-add = lambda x, y: x + y
-result = add(5, 3)
-print(result)
-print(add(1,2))
-# Salida: 8
+def sort_tuples(data):
+    # Escribe el código aquí
+    new_data = sorted(data, key = lambda x:x[1])
+    return new_data
+
+print(sort_tuples([("Alice", 25), ("Bob", 30), ("Charlie", 20)]))
+# vals = [-3, 1, -2, 4]
+# print(sorted(vals, key=lambda x: abs(x)))
+
+# words = ["cat", "elephant", "dog", "bear"]
+# result = sorted(words, key=lambda x: len(x))
+# print(result[0])
+
+# names = ["Alice", "Bob", "Charlie", "Diana"]
+# sorted_names = sorted(names, key=lambda x: len(x))
+# print(sorted_names)
+# # Salida: ['Bob', 'Alice', 'Diana', 'Charlie']
+
+# grades = {"Alice": 85, "Bob": 90, "Charlie": 78}
+# sorted_grades = sorted(grades.items(), key=lambda x: x[1])
+# print(sorted_grades)
+# # Salida: [('Charlie', 78), ('Alice', 85), ('Bob', 90)]
+
+# numbers = [-10, 15, -20, 25]
+# sorted_numbers = sorted(numbers, key=lambda x: abs(x))
+# print(sorted_numbers)
+# # Salida: [-10, 15, -20, 25]
+
+# data = [("Alice", 25), ("Bob", 30), ("Charlie", 25)]
+# sorted_data = sorted(data, key=lambda x: (x[1], x[0]))
+# print(sorted_data)
+# # Salida: [('Alice', 25), ('Charlie', 25), ('Bob', 30)]
+
+# # Lee un número de la entrada
+# number = int(input())
+
+# # Define tu función lambda aquí
+# categorize_number = lambda categorize: "Positive" if number>0 else "Zero" if number==0 else "Negative" 
+
+# # Llama a tu función lambda con el número de entrada e imprime el resultado
+# print(categorize_number(number))
+
+# grade_status = lambda score: "Amazing!" if score == 100 else "Pass" if score >= 60 else "Fail"
+# print(grade_status(100))  # Salida: "Pass"
+
+# # Formato: lambda parámetros: valor_si_verdadero if condición else valor_si_falso
+# is_adult = lambda age: "Adult" if age >= 18 else "Minor"
+
+# print(is_adult(20))  # Salida: "Adult"
+# print(is_adult(15))  # Salida: "Minor"
+
+# add = lambda x, y: x + y
+# result = add(5, 3)
+# print(result)
+# print(add(1,2))
+# # Salida: 8
 
 #-----------------------------------
 # def elements_of_freedom(elements):
