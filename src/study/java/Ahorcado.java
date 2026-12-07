@@ -3,6 +3,8 @@ import java.util.Scanner;
 public class Ahorcado {
 
     public static void main(String[] args) throws Exception {
+        
+        // Clase scanner que nos permite que el usuario escriba
         Scanner scanner = new Scanner(System.in);
 
         // Declaraciones y asignaciones
@@ -10,7 +12,6 @@ public class Ahorcado {
         int intentosMaximos = 10;
         int intentos = 0;
         boolean palabraAdivinada = false;
-
 
         // Arreglos:
         char[] letrasAdivinadas = new char[palabraSecreta.length()];
@@ -23,7 +24,7 @@ public class Ahorcado {
         // Estructura de control: iteractiva (Bucle)
         while (!palabraAdivinada && intentos < intentosMaximos) {
                                                                 //Esto se usa cuando tenemos una palabra chars
-            System.out.println("Palabra a adivinar: " + String.valueOf(letrasAdivinadas));
+            System.out.println("Palabra a adivinar: " + String.valueOf(letrasAdivinadas) + " (" + palabraSecreta.length() + "letras)");
             
             System.out.println("Introduce una letra, por favor");
             
