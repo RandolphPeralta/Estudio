@@ -1,11 +1,91 @@
-def sort_tuples(data):
-    # Escribe el código aquí
-    new_data = sorted(data, key = lambda x:x[1])
-    return new_data
+def sum_nested(nested_list):
+    total = 0
+    for element in nested_list:
+        if isinstance(element, list):  # Comprobar si el elemento es una lista
+            # TODO: Llamar recursivamente a sum_nested en la sublista y añadir al total
+            total += sum_nested(element)
+        else:
+            # TODO: Añadir el entero directamente al total
+            total += element
+    return total
 
-print(sort_tuples([("Alice", 25), ("Bob", 30), ("Charlie", 20)]))
-# vals = [-3, 1, -2, 4]
-# print(sorted(vals, key=lambda x: abs(x)))
+print(sum_nested([1, [2, 3], [4, [5, 6]], 7]))
+
+# def sum_digits(n: int) -> int:
+#     n = abs(n)
+#     if n == 0:
+#         return 0
+#     return (n % 10) + sum_digits(n // 10)
+
+# print(sum_digits(738))  # 18
+
+# def fibonacci(n):
+#     # Escribe el código aquí
+#     if n<0:
+#         return
+#     elif n==0 or n==1:
+#         return 0
+#     elif n==2:
+#         return 1
+#     return fibonacci(n-1) + fibonacci(n-2)
+
+# print(fibonacci(9))
+
+# def recursive_reverse(s):
+#     if len(s) <= 1:  # Caso base: cadena vacía o de un solo carácter
+#         return s
+#     else:
+#         return recursive_reverse(s[1:]) + s[0]  # Paso recursivo
+
+# text = "hello"
+# result = recursive_reverse(text)
+# print(result)
+# # Salida: olleh
+
+# def factorial(n):
+#     if n == 1:  # Caso base
+#         return 1
+#     return n * factorial(n - 1)  # Llamada recursiva
+
+# print(factorial(5))  # Salida: 120
+
+# def print_sequence(n):
+#     # Escribe el código aquí
+#     if n<0:
+#         return
+#     elif n==0:
+#         print('Blast off')
+#     else:
+#         print(f"T-minus + {n}")
+#     print_sequence(n-1)
+
+# print(print_sequence(5))
+
+# def count_down(n):
+#     # Escribe el código aquí
+#     if n<0:
+#         return
+#     print(n)
+#     count_down(n-1)
+    
+# print(count_down(3))
+
+# def sum_to_n(n):
+#     if n == 0:  # Caso base
+#         return 0
+#     return n + sum_to_n(n - 1)  # Paso recursivo
+
+# print(sum_to_n(5))  # Salida: 15
+
+#---------------------------------
+# def sort_tuples(data):
+#     # Escribe el código aquí
+#     new_data = sorted(data, key = lambda x:x[1])
+#     return new_data
+
+# print(sort_tuples([("Alice", 25), ("Bob", 30), ("Charlie", 20)]))
+# # vals = [-3, 1, -2, 4]
+# # print(sorted(vals, key=lambda x: abs(x)))
 
 # words = ["cat", "elephant", "dog", "bear"]
 # result = sorted(words, key=lambda x: len(x))
