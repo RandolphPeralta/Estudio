@@ -1,24 +1,58 @@
-def process_data(input_string):
-    try:
-        # Intenta convertir la cadena de entrada a un entero
-        number = int(input_string)
-        # Calcula 100 dividido por el valor de entrada
-        division = 100/number 
-        # Devuelve el resultado
-        return division
-    except ValueError:
-        # Maneja el caso en el que la entrada no se puede convertir a un entero
-        print("Input must be a number!")
-    except ZeroDivisionError:
-        # Maneja el caso en el que la entrada es cero
-        print("Cannot divide by zero!")
-    except:
-        # Maneja cualquier otra excepción inesperada
-        print("An unexpected error occurred!")
-    return None
+inventory: dict = {}
+print(inventory)  # Debería mostrar: {}
 
-number_int = input()
-print(process_data(number_int))
+#-----------------------------------
+# def handle_shopping_cart(orders):
+#     cart = {}
+
+#     for order in orders:
+#         try:
+#             if ":" not in order:
+#                 print(f"Invalid format: {order}")
+#                 continue
+
+#             item, quantity = order.split(":")
+
+#             quantity = int(quantity)
+
+#             if quantity < 0:
+#                 print(f"Negative quantity not allowed: {order}")
+#                 continue
+
+#             if item in cart:
+#                 cart[item] += quantity
+#             else:
+#                 cart[item] = quantity
+
+#         except ValueError:
+#             print(f"Invalid quantity: {order}")
+
+#         except Exception as e:
+#             print(f"Unexpected error: {e}")
+
+#     return cart
+#-------------------------------
+# def process_data(input_string):
+#     try:
+#         # Intenta convertir la cadena de entrada a un entero
+#         number = int(input_string)
+#         # Calcula 100 dividido por el valor de entrada
+#         division = 100/number 
+#         # Devuelve el resultado
+#         return division
+#     except ValueError:
+#         # Maneja el caso en el que la entrada no se puede convertir a un entero
+#         print("Input must be a number!")
+#     except ZeroDivisionError:
+#         # Maneja el caso en el que la entrada es cero
+#         print("Cannot divide by zero!")
+#     except:
+#         # Maneja cualquier otra excepción inesperada
+#         print("An unexpected error occurred!")
+#     return None
+
+# number_int = input()
+# print(process_data(number_int))
 
 # try:
 #     number = int(input())
