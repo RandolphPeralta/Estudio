@@ -1,6 +1,7 @@
 inventory: dict = {}
 print(inventory)  # Debería mostrar: {}
 
+
 #-----------------------------------
 # def handle_shopping_cart(orders):
 #     cart = {}
