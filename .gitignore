@@ -3,3 +3,11 @@ dist/
 .env.local
 package-lock.json
 venv/
+bin/
+obj/
+out/ 
+Publish/
+# Compilación y salida
+**/[Bb]in/
+**/[Oo]bj/
+**/[Pp]ublish/
