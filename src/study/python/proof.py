@@ -2,15 +2,31 @@ inventory: dict = {}
 
 def add_item(item: str, price:float, stock: int):
     if item in inventory:
-        print(f"Error: Item {item} already exists.")
+        return f"Error: Item '{item}' already exists."
     else:
         inventory[item] = {'price': price, 'stock': stock}
-        print(f"Item {item} added successfully.")
+        return f"Item '{item}' added successfully."
 
-add_item("Apple", 0.5, 100)
-add_item("Banana", 0.2, 50)
-add_item("Apple", 0.6, 30)  # Debería imprimir un error
-print(inventory)  
+def update_stock(item: str, quantity: int):
+    if item not in inventory:
+        return f"Error: Item '{item}' not found."
+    else:
+        inventory[item]['stock'] += quantity
+        new_stock = inventory[item]['stock']
+        if new_stock<0:
+            inventory[item]['stock'] -= quantity
+            return f"Error: Insufficient stock for '{item}'."
+        else:
+            return f"Stock for '{item}' updated successfully."        
+
+print(add_item("Apple", 0.5, 100))
+print(add_item("Banana", 0.2, 50))
+print(add_item("Apple", 0.6, 30))  # Debería imprimir un error
+print(update_stock("Apple", -20))
+print(update_stock("Banana", 30))
+print(update_stock("Orange", 10))
+print(update_stock("Apple", -90))  # Debería imprimir un error0)
+print(inventory) 
 
 
 #-----------------------------------
