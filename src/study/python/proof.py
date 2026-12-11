@@ -17,17 +17,38 @@ def update_stock(item: str, quantity: int):
             inventory[item]['stock'] -= quantity
             return f"Error: Insufficient stock for '{item}'."
         else:
-            return f"Stock for '{item}' updated successfully."        
+            return f"Stock for '{item}' updated successfully."
 
-print(add_item("Apple", 0.5, 100))
-print(add_item("Banana", 0.2, 50))
-print(add_item("Apple", 0.6, 30))  # Debería imprimir un error
-print(update_stock("Apple", -20))
-print(update_stock("Banana", 30))
-print(update_stock("Orange", 10))
-print(update_stock("Apple", -90))  # Debería imprimir un error0)
-print(inventory) 
+def check_availability(item: str):
+    if item not in inventory:
+        return f"Item not found"
+    else:
+        return inventory[item]['stock']
 
+def sales_report(sales: dict[str, int]):
+    total = 0.0
+
+    for item, quantity in sales.items():
+        if item not in inventory:
+            print(f"Error: Item '{item}' not found.")
+            continue
+        if inventory[item]['stock'] < quantity:
+            print(f"Error: Insufficient stock for '{item}'.")
+            continue
+        
+        inventory[item]['stock'] -= quantity
+        total += inventory[item]['price']*quantity
+    return f"Total revenue: ${total:.2f}"
+
+
+# Prueba
+add_item("Apple", 0.5, 50)
+add_item("Banana", 0.2, 60)
+
+sales = {"Apple": 30, "Banana": 20, "Orange": 10}  # Orange should print an error
+
+print(sales_report(sales))  # Should output: Total revenue: $19.00
+print(inventory)
 
 #-----------------------------------
 # def handle_shopping_cart(orders):
