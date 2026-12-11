@@ -1,54 +1,102 @@
-inventory: dict = {}
+def clean_email_list(emails: list) -> list:
+    cleaned_emails = map(lambda email: email.strip().lower(), emails)
 
-def add_item(item: str, price:float, stock: int):
-    if item in inventory:
-        return f"Error: Item '{item}' already exists."
-    else:
-        inventory[item] = {'price': price, 'stock': stock}
-        return f"Item '{item}' added successfully."
+    valid_emails = filter(
+        lambda email: (
+            email.count('@') == 1 and
+            len(email.split('@')[0]) > 0 and
+            len(email.split('@')[1]) > 0
+        ),
+        cleaned_emails
+    )
 
-def update_stock(item: str, quantity: int):
-    if item not in inventory:
-        return f"Error: Item '{item}' not found."
-    else:
-        inventory[item]['stock'] += quantity
-        new_stock = inventory[item]['stock']
-        if new_stock<0:
-            inventory[item]['stock'] -= quantity
-            return f"Error: Insufficient stock for '{item}'."
-        else:
-            return f"Stock for '{item}' updated successfully."
+    return list(valid_emails)
 
-def check_availability(item: str):
-    if item not in inventory:
-        return f"Item not found"
-    else:
-        return inventory[item]['stock']
+emails = [
+    " Ann@X.com ",
+    "juan@gmail.com",
+    "@hotmail.com",
+    "maria@",
+    "test@@gmail.com",
+    " PEDRO@OUTLOOK.COM "
+]
 
-def sales_report(sales: dict[str, int]):
-    total = 0.0
+print(clean_email_list(emails))
 
-    for item, quantity in sales.items():
-        if item not in inventory:
-            print(f"Error: Item '{item}' not found.")
-            continue
-        if inventory[item]['stock'] < quantity:
-            print(f"Error: Insufficient stock for '{item}'.")
-            continue
+#------------------------
+# def get_prime_numbers(numbers: list[int]):
+#     # Define una función auxiliar para comprobar si un número es primo
+#     # Un número n es primo si n >= 2 y no tiene divisores entre 2 e int(n**0.5) + 1
+#     def is_prime(n: int)-> bool:
+#         #TODO: Retorna False si n es menor que 2
+#         #TODO: Itera desde 2 hasta int(n**0.5) + 1 y retorna False si algún divisor divide a n de forma exacta
+#         #TODO: Retorna True si no se encontraron divisores
+#         if n<2:
+#             return False
+#         for i in range(2, int(n**0.5)+1):
+#             if n % i == 0:
+#                 return False
+
+#         return True
+    
+#     # Usa filter() con la función auxiliar para seleccionar los números primos
+#     prime_numbers = filter(is_prime, numbers)
+    
+#     # Retorna la lista de los números primos seleccionados
+#     return list(prime_numbers)
+
+# print(get_prime_numbers([2,3,4,5,10,11,13,17,18,19]))
+#---------------------
+# inventory: dict = {}
+
+# def add_item(item: str, price:float, stock: int):
+#     if item in inventory:
+#         return f"Error: Item '{item}' already exists."
+#     else:
+#         inventory[item] = {'price': price, 'stock': stock}
+#         return f"Item '{item}' added successfully."
+
+# def update_stock(item: str, quantity: int):
+#     if item not in inventory:
+#         return f"Error: Item '{item}' not found."
+#     else:
+#         inventory[item]['stock'] += quantity
+#         new_stock = inventory[item]['stock']
+#         if new_stock<0:
+#             inventory[item]['stock'] -= quantity
+#             return f"Error: Insufficient stock for '{item}'."
+#         else:
+#             return f"Stock for '{item}' updated successfully."
+
+# def check_availability(item: str):
+#     if item not in inventory:
+#         return f"Item not found"
+#     else:
+#         return inventory[item]['stock']
+
+# def sales_report(sales: dict[str, int]):
+#     total = 0.0
+
+#     for item, quantity in sales.items():
+#         if item not in inventory:
+#             print(f"Error: Item '{item}' not found.")
+#             continue
+#         if inventory[item]['stock'] < quantity:
+#             print(f"Error: Insufficient stock for '{item}'.")
+#             continue
         
-        inventory[item]['stock'] -= quantity
-        total += inventory[item]['price']*quantity
-    return f"Total revenue: ${total:.2f}"
+#         inventory[item]['stock'] -= quantity
+#         total += inventory[item]['price']*quantity
+#     return f"Total revenue: ${total:.2f}"
 
+# # Prueba
+# add_item("Apple", 0.5, 50)
+# add_item("Banana", 0.2, 60)
 
-# Prueba
-add_item("Apple", 0.5, 50)
-add_item("Banana", 0.2, 60)
+# sales = {"Apple": 30, "Banana": 20, "Orange": 10}  # Orange should print an error
 
-sales = {"Apple": 30, "Banana": 20, "Orange": 10}  # Orange should print an error
-
-print(sales_report(sales))  # Should output: Total revenue: $19.00
-print(inventory)
+# print(sales_report(sales))  # Should output: Total revenue: $19.00
+# print(inventory)
 
 #-----------------------------------
 # def handle_shopping_cart(orders):
