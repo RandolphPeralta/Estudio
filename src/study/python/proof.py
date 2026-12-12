@@ -1,27 +1,79 @@
-def clean_email_list(emails: list) -> list:
-    cleaned_emails = map(lambda email: email.strip().lower(), emails)
-
-    valid_emails = filter(
-        lambda email: (
-            email.count('@') == 1 and
-            len(email.split('@')[0]) > 0 and
-            len(email.split('@')[1]) > 0
-        ),
-        cleaned_emails
-    )
-
-    return list(valid_emails)
-
-emails = [
-    " Ann@X.com ",
-    "juan@gmail.com",
-    "@hotmail.com",
-    "maria@",
-    "test@@gmail.com",
-    " PEDRO@OUTLOOK.COM "
+datos = [
+    {"name": "Ana", "email":"ana@gmail.com", "phone":"1234567"},
+    {"name": "Luis", "email":"luis@gmail.com", "phone":"1234567"},
+    {"name": "Alis", "email":"alis@gmail.com", "phone":"12334567"},
+    {"name": "Alis", "email":"alis@gmail.com", "phone":"1233456734"},
 ]
 
-print(clean_email_list(emails))
+vistos = set()
+unicos = []
+
+for d in datos:
+    clave = tuple(sorted(d.items()))
+    if clave not in vistos:
+        vistos.add(clave)
+        unicos.append(d)
+
+print(f"Unicos: {unicos}")
+
+vistos_id = set()
+unicos_por_phone_email = []
+
+for d in datos:
+    if d["phone"] not in vistos_id:
+        vistos_id.add(d["phone"])
+        unicos_por_phone_email.append(d)
+        
+    elif d["email"] not in vistos_id:
+        vistos_id.add(d["email"])
+        unicos_por_phone_email.append(d)
+
+print(f"unicos por phone: {unicos_por_phone_email}")
+
+def organize_contacts(contact_list):
+    # Tu solución aquí
+    list_unique = [d for i, d in enumerate(contact_list) if d not in contact_list[i + 1 :]]
+    # 1. Crea funciones auxiliares para la validación
+    # - Función para validar el formato de email
+    # - Función para limpiar y validar números de teléfono
+    
+    # 2. Procesa cada contacto
+    # - Limpia el email (minúsculas) y el teléfono (solo dígitos)
+    # - Comprueba si el email y el teléfono son válidos
+    # - Comprueba si hay duplicados
+    
+    # 3. Devuelve la lista de contactos limpia
+    pass
+
+#---------------------------------
+# def clean_email_list(emails: list) -> list:
+#     cleaned_emails = map(lambda email: email.strip().lower(), emails)
+
+#     valid_emails = filter(
+#         lambda email: (
+#             email.count('@') == 1 and
+#             len(email.split('@')[0]) > 0 and
+#             len(email.split('@')[1]) > 0
+#         ),
+#         cleaned_emails
+#     )
+
+#     return list(valid_emails)
+
+# emails = [
+#     " Ann@X.com ",
+#     "juan@gmail.com",
+#     "@hotmail.com",
+#     "maria@",
+#     "test@@gmail.com",
+#     " PEDRO@OUTLOOK.COM "
+# ]
+
+# # print(clean_email_list(emails))
+# numbers = [-4, 0, 5, 2, 8, -3, 7]
+# filtred_numbers = filter(lambda x: x>0, numbers)
+# procesed_numers = map(lambda x: x*2 if x%2==0 else x*3, filtred_numbers)
+# print(list(procesed_numers))
 
 #------------------------
 # def get_prime_numbers(numbers: list[int]):
