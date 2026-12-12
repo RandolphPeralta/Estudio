@@ -1,40 +1,91 @@
-datos = [
-    {"name": "Ana", "email":"ana@gmail.com", "phone":"1234567"},
-    {"name": "Luis", "email":"luis@gmail.com", "phone":"1234567"},
-    {"name": "Alis", "email":"alis@gmail.com", "phone":"12334567"},
-    {"name": "Alis", "email":"alis@gmail.com", "phone":"1233456734"},
-]
-
-vistos_id = set()
-unicos_por_email = []
-
-unicos = map(lambda x: unicos.append(x) if x not in unicos else datos.pop(x), datos)
-print(list(unicos))
-
-# vistos_email = set()
-# unicos_por_phone_email = unicos_por_email
-
-# for d in datos:
-#     if d["email"] not in vistos_id:
-#         vistos_email.add(d["email"])
-#         unicos_por_phone_email.append(d)
-
-# print(f"unicos por phone y por email: {unicos_por_phone_email}")
-
-def organize_contacts(contact_list):
+def analyze_text(text):
     # Tu solución aquí
-    list_unique = [d for i, d in enumerate(contact_list) if d not in contact_list[i + 1 :]]
-    # 1. Crea funciones auxiliares para la validación
-    # - Función para validar el formato de email
-    # - Función para limpiar y validar números de teléfono
     
-    # 2. Procesa cada contacto
-    # - Limpia el email (minúsculas) y el teléfono (solo dígitos)
-    # - Comprueba si el email y el teléfono son válidos
-    # - Comprueba si hay duplicados
+    # 1. Divide el texto en palabras y normalízalas
+    # (conviértelo a minúsculas y elimina la puntuación)
+    def division_words(words: str):
+        return words.strip('.,!?:;"()').lower().split()
     
-    # 3. Devuelve la lista de contactos limpia
-    pass
+    # 2. Cuenta las ocurrencias de cada palabra
+    division_text = division_words(text)
+
+    def words_count(phrases: list[str]):
+        word_count = {}
+        for phrase in phrases:
+            for word in phrase.lower().split():
+                word_count[word] = word_count.get(word, 0) + 1
+        
+        return word_count
+    
+    # 3. Encuentra el número de palabras únicas
+    count = words_count(division_text)
+    print(count)
+    unique_count: list[str] = [word for word, quantity in count.items() if quantity == 1]
+    # 4. Identifica las palabras repetidas (que aparecen más de una vez)
+    repeated_words = [word for word, quantity in count.items() if quantity > 1]
+    # 5. Encuentra las palabras palíndromas
+    palindromes = [word for word, quantity in count.items() if word == word[::-1]]
+    # 6. Devuelve los resultados en un diccionario con listas ordenadas
+    return {
+    'unique_count': len(unique_count),
+    'repeated_words': repeated_words,
+    'palindromes': palindromes
+}
+
+print(analyze_text("Wow! Did Hannah see that Race car? Mom was there too. Hannah did see it!"))
+
+#--------------------------------------
+# datos = [
+#     {"name": "Ana", "email":"ana@gmail.com", "phone":"1234567"},
+#     {"name": "Luis", "email":"luis@gmail.com", "phone":"1234567"},
+#     {"name": "Alis", "email":"alis@gmail.com", "phone":"12334567"},
+#     {"name": "Sara", "email":"alis@gmail.com", "phone":"1233456734"},
+# ]
+
+# def organize_contacts(contact_list):
+
+#     # 1. Funciones auxiliares
+#     def is_valid_email(email):
+#         return '@' in email and '.' in email and ' ' not in email
+
+#     def clean_phone(phone):
+#         return ''.join(ch for ch in phone if ch.isdigit())
+
+#     # 2. Crear conjuntos para detectar duplicados
+#     seen_emails = set()
+#     seen_phones = set()
+#     clean_contacts = []
+
+#     # 3. Procesar cada contacto
+#     for contact in contact_list:
+
+#         # Estandarizar email y teléfono
+#         email = contact["email"].lower()
+#         phone = clean_phone(contact["phone"])
+
+#         # Validar email y teléfono
+#         if not is_valid_email(email) or len(phone) != 10:
+#             continue
+
+#         # Comprobar duplicados
+#         if email in seen_emails or phone in seen_phones:
+#             continue
+
+#         # Registrar email y teléfono
+#         seen_emails.add(email)
+#         seen_phones.add(phone)
+
+#         # Agregar contacto limpio
+#         clean_contacts.append({
+#             "name": contact["name"],
+#             "email": email,
+#             "phone": phone
+#         })
+
+#     # 4. Devolver lista limpia
+#     return clean_contacts
+
+# print(organize_contacts(datos))
 
 #---------------------------------
 # def clean_email_list(emails: list) -> list:
