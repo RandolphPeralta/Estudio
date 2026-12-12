@@ -1,38 +1,90 @@
-def analyze_text(text):
-    # Tu solución aquí
-    
-    # 1. Divide el texto en palabras y normalízalas
-    # (conviértelo a minúsculas y elimina la puntuación)
-    def division_words(words: str):
-        return words.strip('.,!?:;"()').lower().split()
-    
-    # 2. Cuenta las ocurrencias de cada palabra
-    division_text = division_words(text)
+def transform_dataset(data: list[dict]):
 
-    def words_count(phrases: list[str]):
-        word_count = {}
-        for phrase in phrases:
-            for word in phrase.lower().split():
-                word_count[word] = word_count.get(word, 0) + 1
-        
-        return word_count
-    
-    # 3. Encuentra el número de palabras únicas
-    count = words_count(division_text)
-    print(count)
-    unique_count: list[str] = [word for word, quantity in count.items() if quantity == 1]
-    # 4. Identifica las palabras repetidas (que aparecen más de una vez)
-    repeated_words = [word for word, quantity in count.items() if quantity > 1]
-    # 5. Encuentra las palabras palíndromas
-    palindromes = [word for word, quantity in count.items() if word == word[::-1]]
-    # 6. Devuelve los resultados en un diccionario con listas ordenadas
+    qualified_students = {}
+    subject_summary = {}
+
+    for student in data:
+
+        student_id = student["student_id"]
+        grades = student["grades"]
+        subjects = student["subjects"]
+
+        if grades and all(grade > 70 for grade in grades):
+
+            average = round(sum(grades) / len(grades), 2)
+
+            qualified_students[student_id] = average
+
+            for subject in set(subjects):
+                if subject in subject_summary:
+                    subject_summary[subject] += 1
+                else:
+                    subject_summary[subject] = 1
+
     return {
-    'unique_count': len(unique_count),
-    'repeated_words': repeated_words,
-    'palindromes': palindromes
-}
+        "qualified_students": qualified_students,
+        "subject_summary": subject_summary
+    }
 
-print(analyze_text("Wow! Did Hannah see that Race car? Mom was there too. Hannah did see it!"))
+print(transform_dataset([
+    {
+        "student_id": "S123", 
+        "grades": [88, 92, 85], 
+        "subjects": ["Math", "Science", "History"]
+    },
+    {
+        "student_id": "S124", 
+        "grades": [65, 95, 80], 
+        "subjects": ["Math", "Science", "English"]
+    },
+    {
+        "student_id": "S125", 
+        "grades": [91, 89, 92], 
+        "subjects": ["Math", "Physics", "History"]
+    }
+]))
+
+
+
+#---------------------------
+
+# def analyze_text(text):
+#     # Tu solución aquí
+    
+#     # 1. Divide el texto en palabras y normalízalas
+#     # (conviértelo a minúsculas y elimina la puntuación)
+#     def division_words(words: str):
+#         signs = '.,!?:;"()'
+#         return [word.strip(signs) for word in words.lower().split()]
+    
+#     # 2. Cuenta las ocurrencias de cada palabra
+#     division_text = division_words(text)
+
+#     def words_count(phrases: list[str]):
+#         word_count = {}
+#         for phrase in phrases:
+#             for word in phrase.lower().split():
+#                 word_count[word] = word_count.get(word, 0) + 1
+        
+#         return word_count
+    
+#     # 3. Encuentra el número de palabras únicas
+#     print(division_text)
+#     count = words_count(division_text)
+#     print(count)
+#     unique_count: list[str] = [word for word, quantity in count.items() if quantity == 1]
+#     # 4. Identifica las palabras repetidas (que aparecen más de una vez)
+#     repeated_words = sorted([word for word, quantity in count.items() if quantity > 1])
+#     # 5. Encuentra las palabras palíndromas
+#     palindromes = sorted([word for word, quantity in count.items() if word == word[::-1]])
+#     # 6. Devuelve los resultados en un diccionario con listas ordenadas
+#     return {
+#     'unique_count': len(count),
+#     'repeated_words': repeated_words,
+#     'palindromes': palindromes
+# }
+
+# print(analyze_text("Wow! Did Hannah see that Race car? Mom was there too. Hannah did see it!"))
 
 #--------------------------------------
 # datos = [
