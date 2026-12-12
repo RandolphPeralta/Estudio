@@ -5,30 +5,21 @@ datos = [
     {"name": "Alis", "email":"alis@gmail.com", "phone":"1233456734"},
 ]
 
-vistos = set()
-unicos = []
-
-for d in datos:
-    clave = tuple(sorted(d.items()))
-    if clave not in vistos:
-        vistos.add(clave)
-        unicos.append(d)
-
-print(f"Unicos: {unicos}")
-
 vistos_id = set()
-unicos_por_phone_email = []
+unicos_por_email = []
 
-for d in datos:
-    if d["phone"] not in vistos_id:
-        vistos_id.add(d["phone"])
-        unicos_por_phone_email.append(d)
-        
-    elif d["email"] not in vistos_id:
-        vistos_id.add(d["email"])
-        unicos_por_phone_email.append(d)
+unicos = map(lambda x: unicos.append(x) if x not in unicos else datos.pop(x), datos)
+print(list(unicos))
 
-print(f"unicos por phone: {unicos_por_phone_email}")
+# vistos_email = set()
+# unicos_por_phone_email = unicos_por_email
+
+# for d in datos:
+#     if d["email"] not in vistos_id:
+#         vistos_email.add(d["email"])
+#         unicos_por_phone_email.append(d)
+
+# print(f"unicos por phone y por email: {unicos_por_phone_email}")
 
 def organize_contacts(contact_list):
     # Tu solución aquí
