@@ -11,3 +11,10 @@ public interface IPersistence<T> {
 
     boolean delete(String id);
 }
+
+// public class PersistenceMemory<T> implements IPersistence<T>{
+
+//     public create(T item) {
+
+//     }
+// }
