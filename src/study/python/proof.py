@@ -1,50 +1,64 @@
-def transform_dataset(data: list[dict]):
+def countVowels(s: str):
+    # Escribe el código aquí
+    vocals = ['a', 'e', 'i', 'o', 'u']
+    count = 0
+    for letter in s:
+        if letter.lower() in vocals:
+            count += 1
+    return count
 
-    qualified_students = {}
-    subject_summary = {}
+print(countVowels("Interview"))
 
-    for student in data:
+def reverseString(s: str) -> str:
+    # Escribe el código aquí
+    return s[::-1]
 
-        student_id = student["student_id"]
-        grades = student["grades"]
-        subjects = student["subjects"]
+#----------------------------------
+# def transform_dataset(data: list[dict]):
 
-        if grades and all(grade > 70 for grade in grades):
+#     qualified_students = {}
+#     subject_summary = {}
 
-            average = round(sum(grades) / len(grades), 2)
+#     for student in data:
 
-            qualified_students[student_id] = average
+#         student_id = student["student_id"]
+#         grades = student["grades"]
+#         subjects = student["subjects"]
 
-            for subject in set(subjects):
-                if subject in subject_summary:
-                    subject_summary[subject] += 1
-                else:
-                    subject_summary[subject] = 1
+#         if grades and all(grade > 70 for grade in grades):
 
-    return {
-        "qualified_students": qualified_students,
-        "subject_summary": subject_summary
-    }
+#             average = round(sum(grades) / len(grades), 2)
 
-print(transform_dataset([
-    {
-        "student_id": "S123", 
-        "grades": [88, 92, 85], 
-        "subjects": ["Math", "Science", "History"]
-    },
-    {
-        "student_id": "S124", 
-        "grades": [65, 95, 80], 
-        "subjects": ["Math", "Science", "English"]
-    },
-    {
-        "student_id": "S125", 
-        "grades": [91, 89, 92], 
-        "subjects": ["Math", "Physics", "History"]
-    }
-]))
+#             qualified_students[student_id] = average
 
+#             for subject in set(subjects):
+#                 if subject in subject_summary:
+#                     subject_summary[subject] += 1
+#                 else:
+#                     subject_summary[subject] = 1
 
+#     return {
+#         "qualified_students": qualified_students,
+#         "subject_summary": subject_summary
+#     }
+
+# print(transform_dataset([
+#     {
+#         "student_id": "S123", 
+#         "grades": [88, 92, 85], 
+#         "subjects": ["Math", "Science", "History"]
+#     },
+#     {
+#         "student_id": "S124", 
+#         "grades": [65, 95, 80], 
+#         "subjects": ["Math", "Science", "English"]
+#     },
+#     {
+#         "student_id": "S125", 
+#         "grades": [91, 89, 92], 
+#         "subjects": ["Math", "Physics", "History"]
+#     }
+# ]))
 
 #---------------------------
 
