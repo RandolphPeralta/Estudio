@@ -1,3 +1,12 @@
+def sumOfDigits(n: int):
+    # Escribe el código aquí
+    count = 0
+    for number in str(n):
+        count += int(number)
+    return count
+
+print(sumOfDigits(482))
+
 def countVowels(s: str):
     # Escribe el código aquí
     vocals = ['a', 'e', 'i', 'o', 'u']
@@ -7,7 +16,7 @@ def countVowels(s: str):
             count += 1
     return count
 
-print(countVowels("Interview"))
+# print(countVowels("Interview"))
 
 def reverseString(s: str) -> str:
     # Escribe el código aquí
