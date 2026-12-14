@@ -1,3 +1,14 @@
+def factorial(n):
+    # Escribe el código aquí
+    count = 1
+    if n>=0:
+        for i in range(1, n+1):
+            count *= i
+    return count
+
+print(factorial(5))
+print(factorial(2))
+
 def sumOfDigits(n: int):
     # Escribe el código aquí
     count = 0
@@ -5,7 +16,7 @@ def sumOfDigits(n: int):
         count += int(number)
     return count
 
-print(sumOfDigits(482))
+# print(sumOfDigits(482))
 
 def countVowels(s: str):
     # Escribe el código aquí
