@@ -1,37 +1,87 @@
-def factorial(n):
-    # Escribe el código aquí
-    count = 1
-    if n>=0:
-        for i in range(1, n+1):
-            count *= i
-    return count
+class Account:
+    def deposit(self, amount):
+        # Tu código aquí: suma amount a self.balance
+        return amount + int(self.balance)
 
-print(factorial(5))
-print(factorial(2))
+    def describe(self):
+        # Tu código aquí: imprime f"{self.owner} has balance {self.balance}"
+        print(f"{self.owner} has balance {self.balance}")
 
-def sumOfDigits(n: int):
-    # Escribe el código aquí
-    count = 0
-    for number in str(n):
-        count += int(number)
-    return count
+n = int(input())
+accounts = []
+for _ in range(n):
+    owner, balance = input().split()
+    a = Account()
+    a.owner = owner
+    a.balance = int(balance)
+    accounts.append(a)
 
-# print(sumOfDigits(482))
+m = int(input())
+for _ in range(m):
+    idx, amount = input().split()
+    accounts[int(idx) - 1].deposit(int(amount))
 
-def countVowels(s: str):
-    # Escribe el código aquí
-    vocals = ['a', 'e', 'i', 'o', 'u']
-    count = 0
-    for letter in s:
-        if letter.lower() in vocals:
-            count += 1
-    return count
+for a in accounts:
+    a.describe()
 
-# print(countVowels("Interview"))
 
-def reverseString(s: str) -> str:
-    # Escribe el código aquí
-    return s[::-1]
+# class Student:
+#     school = "Python High School"
+
+# n = int(input())
+# students = []
+# for _ in range(n):
+#     name, grade = input().split()
+#     # Tu código aquí: crea un objeto Student, asígnale un nombre y una nota, y añádelo a students
+#     student = Student()
+#     student.name = name
+#     student.grade = grade 
+#     students.append(student)
+
+# k = int(input())
+# new_school = input()
+# # Tu código aquí: asigna a students[k - 1] su propio atributo school con el valor new_school
+# students[k - 1].school = new_school
+
+# for s in students:
+#     # Tu código aquí: imprime f"{s.name} has grade {s.grade} at {s.school}"
+#     print(f"{s.name} has grade {s.grade} at {s.school}")
+
+#------------------------
+# def factorial(n):
+#     # Escribe el código aquí
+#     count = 1
+#     if n>=0:
+#         for i in range(1, n+1):
+#             count *= i
+#     return count
+
+# print(factorial(5))
+# print(factorial(2))
+
+# def sumOfDigits(n: int):
+#     # Escribe el código aquí
+#     count = 0
+#     for number in str(n):
+#         count += int(number)
+#     return count
+
+# # print(sumOfDigits(482))
+
+# def countVowels(s: str):
+#     # Escribe el código aquí
+#     vocals = ['a', 'e', 'i', 'o', 'u']
+#     count = 0
+#     for letter in s:
+#         if letter.lower() in vocals:
+#             count += 1
+#     return count
+
+# # print(countVowels("Interview"))
+
+# def reverseString(s: str) -> str:
+#     # Escribe el código aquí
+#     return s[::-1]
 
 #----------------------------------
 # def transform_dataset(data: list[dict]):
