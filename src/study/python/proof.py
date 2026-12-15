@@ -1,7 +1,8 @@
 class Account:
     def deposit(self, amount):
         # Tu código aquí: suma amount a self.balance
-        return amount + int(self.balance)
+        self.balance += amount
+        return self.balance
 
     def describe(self):
         # Tu código aquí: imprime f"{self.owner} has balance {self.balance}"
