@@ -1,31 +1,73 @@
-class Account:
-    def deposit(self, amount):
-        # Tu código aquí: suma amount a self.balance
-        self.balance += amount
-        return self.balance
+class ShoppingCart:
+    def add_item(self, price):
+        # Tu código aquí: suma price a self.total y devuelve el nuevo valor de self.total
+        self.total += price
+        return self.total
 
-    def describe(self):
-        # Tu código aquí: imprime f"{self.owner} has balance {self.balance}"
-        print(f"{self.owner} has balance {self.balance}")
+    def apply_discount(self, percent):
+        # Tu código aquí: resta percent% de self.total a self.total,
+        # imprime "Applied {percent}% discount: -{discount}" y luego devuelve self.total
+        discount = self.total * (percent / 100)
+        self.total -= discount
+        print(f"Applied {percent}% discount: -{int(discount)}")
+        return self.total
+
+
+    def get_total(self):
+        # Tu código aquí: devuelve self.total
+        return int(self.total)
+
+    def checkout(self):
+        # Tu código aquí: imprime "Thank you for shopping!"
+        print("Thank you for shopping!")
+
+cart = ShoppingCart()
+cart.total = 0
+highest = 0
 
 n = int(input())
-accounts = []
 for _ in range(n):
-    owner, balance = input().split()
-    a = Account()
-    a.owner = owner
-    a.balance = int(balance)
-    accounts.append(a)
+    parts = input().split()
+    if parts[0] == "ADD":
+        new_total = cart.add_item(int(parts[1]))
+        if new_total > highest:
+            highest = new_total
+    else:
+        cart.apply_discount(int(parts[1]))
 
-m = int(input())
-for _ in range(m):
-    idx, amount = input().split()
-    accounts[int(idx) - 1].deposit(int(amount))
-
-for a in accounts:
-    a.describe()
+cart.checkout()
+print(f"Total: ${cart.get_total()}")
+print(f"Highest total reached: ${highest}")
 
 
+# class Account:
+#     def deposit(self, amount):
+#         # Tu código aquí: suma amount a self.balance
+#         self.balance += amount
+#         return self.balance
+
+#     def describe(self):
+#         # Tu código aquí: imprime f"{self.owner} has balance {self.balance}"
+#         print(f"{self.owner} has balance {self.balance}")
+
+# n = int(input())
+# accounts = []
+# for _ in range(n):
+#     owner, balance = input().split()
+#     a = Account()
+#     a.owner = owner
+#     a.balance = int(balance)
+#     accounts.append(a)
+
+# m = int(input())
+# for _ in range(m):
+#     idx, amount = input().split()
+#     accounts[int(idx) - 1].deposit(int(amount))
+
+# for a in accounts:
+#     a.describe()
+
+#--------------------------
 # class Student:
 #     school = "Python High School"
 
