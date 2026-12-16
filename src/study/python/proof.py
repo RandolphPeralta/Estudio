@@ -1,45 +1,92 @@
-class ShoppingCart:
-    def add_item(self, price):
-        # Tu código aquí: suma price a self.total y devuelve el nuevo valor de self.total
-        self.total += price
-        return self.total
+from collections.abc import Callable
+# without the import only use func, it means def my_decorator(func)
+def my_decorator(func: Callable) -> Callable:
+  def wrapper():
+    print("Before function runs")
+    func()
+    print("After function runs")
 
-    def apply_discount(self, percent):
-        # Tu código aquí: resta percent% de self.total a self.total,
-        # imprime "Applied {percent}% discount: -{discount}" y luego devuelve self.total
-        discount = self.total * (percent / 100)
-        self.total -= discount
-        print(f"Applied {percent}% discount: -{int(discount)}")
-        return self.total
+  return wrapper
+
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()
+
+#----------------------------
+# class Book:
+#     def __init__(self, title, author, pages=0):
+#         # Escribe tu código aquí: asigna valores a self.title, self.author y self.pages
+#         self.title = title
+#         self.author = author
+#         self.pages = pages
+
+# n = int(input())
+# books = []
+# for _ in range(n):
+#     title, author, pages = input().split("|")
+#     # Escribe tu código aquí: crea un Book, pasando pages solo si se proporcionó, y luego agrégalo a books
+#     if pages == "":
+#         book = Book(title, author)
+#         books.append(book)
+#     else:
+#         book = Book(title, author, int(pages))
+#         books.append(book)
+
+# total = 0
+# for b in books:
+#     if b.pages == 0:
+#         print(f"'{b.title}' by {b.author}, page count unknown")
+#     else:
+#         print(f"'{b.title}' by {b.author}, {b.pages} pages")
+#         total += b.pages
+
+# print(f"Total known pages: {total}")
+
+#-------------------------------
+# class ShoppingCart:
+#     def add_item(self, price):
+#         # Tu código aquí: suma price a self.total y devuelve el nuevo valor de self.total
+#         self.total += price
+#         return self.total
+
+#     def apply_discount(self, percent):
+#         # Tu código aquí: resta percent% de self.total a self.total,
+#         # imprime "Applied {percent}% discount: -{discount}" y luego devuelve self.total
+#         discount = self.total * (percent / 100)
+#         self.total -= discount
+#         print(f"Applied {percent}% discount: -{int(discount)}")
+#         return self.total
 
 
-    def get_total(self):
-        # Tu código aquí: devuelve self.total
-        return int(self.total)
+#     def get_total(self):
+#         # Tu código aquí: devuelve self.total
+#         return int(self.total)
 
-    def checkout(self):
-        # Tu código aquí: imprime "Thank you for shopping!"
-        print("Thank you for shopping!")
+#     def checkout(self):
+#         # Tu código aquí: imprime "Thank you for shopping!"
+#         print("Thank you for shopping!")
 
-cart = ShoppingCart()
-cart.total = 0
-highest = 0
+# cart = ShoppingCart()
+# cart.total = 0
+# highest = 0
 
-n = int(input())
-for _ in range(n):
-    parts = input().split()
-    if parts[0] == "ADD":
-        new_total = cart.add_item(int(parts[1]))
-        if new_total > highest:
-            highest = new_total
-    else:
-        cart.apply_discount(int(parts[1]))
+# n = int(input())
+# for _ in range(n):
+#     parts = input().split()
+#     if parts[0] == "ADD":
+#         new_total = cart.add_item(int(parts[1]))
+#         if new_total > highest:
+#             highest = new_total
+#     else:
+#         cart.apply_discount(int(parts[1]))
 
-cart.checkout()
-print(f"Total: ${cart.get_total()}")
-print(f"Highest total reached: ${highest}")
+# cart.checkout()
+# print(f"Total: ${cart.get_total()}")
+# print(f"Highest total reached: ${highest}")
 
-
+#--------------------------------
 # class Account:
 #     def deposit(self, amount):
 #         # Tu código aquí: suma amount a self.balance
