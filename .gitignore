@@ -11,3 +11,10 @@ Publish/
 **/[Bb]in/
 **/[Oo]bj/
 **/[Pp]ublish/
+
+# Byte-compiled / cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
