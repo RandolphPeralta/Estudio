@@ -1,12 +1,46 @@
-class MathHelper:
-    @staticmethod
-    def add(a, b):
-        return a + b
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
     
-    @staticmethod
-    def is_even(number):
-        return number % 2 == 0
+    @property
+    def area(self):
+        return self.width * self.height
 
+rect = Rectangle(5, 3)
+print(rect.area)  # Calcula 5 * 3 = 15
+
+# class Person:
+#     def __init__(self, name, age):
+#         self._name = name
+#         self._age = age
+    
+#     @property
+#     def age(self):
+#         return self._age
+    
+#     @age.setter
+#     def age(self, value):
+#         if value < 0:
+#             raise ValueError("Age cannot be negative")
+#         self._age = value
+
+# person = Person("Alice", 30)
+# person.age = 31     # Usa el setter con validación
+# print(person.age)   # Usa el getter
+
+# # Esto provocaría un error:
+# person.age = -5   # ValueError: La edad no puede ser negativa
+
+#--------------------
+# class MathHelper:
+#     @staticmethod
+#     def add(a, b):
+#         return a + b
+    
+#     @staticmethod
+#     def is_even(number):
+#         return number % 2 == 0
 
 #---------------------------------
 # from collections.abc import Callable
