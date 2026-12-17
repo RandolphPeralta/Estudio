@@ -1,18 +1,29 @@
-from collections.abc import Callable
-# without the import only use func, it means def my_decorator(func)
-def my_decorator(func: Callable) -> Callable:
-  def wrapper():
-    print("Before function runs")
-    func()
-    print("After function runs")
+class MathHelper:
+    @staticmethod
+    def add(a, b):
+        return a + b
+    
+    @staticmethod
+    def is_even(number):
+        return number % 2 == 0
 
-  return wrapper
 
-@my_decorator
-def say_hello():
-    print("Hello!")
+#---------------------------------
+# from collections.abc import Callable
+# # without the import only use func, it means def my_decorator(func)
+# def my_decorator(func: Callable) -> Callable:
+#   def wrapper():
+#     print("Before function runs")
+#     func()
+#     print("After function runs")
 
-say_hello()
+#   return wrapper
+
+# @my_decorator
+# def say_hello():
+#     print("Hello!")
+
+# say_hello()
 
 #----------------------------
 # class Book:
