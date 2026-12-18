@@ -1,14 +1,57 @@
-class Rectangle:
-    def __init__(self, width, height):
-        self.width = width
-        self.height = height
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance  # Privado: no se puede modificar directamente
     
-    @property
-    def area(self):
-        return self.width * self.height
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return True
+        return False
+    
+    def get_balance(self):
+        return self.__balance
 
-rect = Rectangle(5, 3)
-print(rect.area)  # Calcula 5 * 3 = 15
+# Sin atributos privados:
+# account.__balance = -1000000  # ¡Desastre! Se permite un saldo negativo
+
+# Con atributos privados:
+account = BankAccount(100)
+account.deposit(50)           # Seguro: validado
+print(account.get_balance())  # 150
+
+class Person:
+    def __init__(self, name, age):
+        self.__name = name   # "private" - se le aplica la modificación de nombres
+        self.__age = age     # "private" - se le aplica la modificación de nombres
+    
+    def get_name(self):
+        return self.__name
+    
+    def set_age(self, age):
+        if age >= 0:
+            self.__age = age
+        else:
+            print("Age must be positive!")
+
+person = Person("Charlie", 35)
+# Esto no funciona:
+# print(person.__name)  # AttributeError
+
+# Pero esto funciona (no recomendado):
+print(person._Person__name)  # Charlie
+
+#----------------------
+# class Rectangle:
+#     def __init__(self, width, height):
+#         self.width = width
+#         self.height = height
+    
+#     @property
+#     def area(self):
+#         return self.width * self.height
+
+# rect = Rectangle(5, 3)
+# print(rect.area)  # Calcula 5 * 3 = 15
 
 # class Person:
 #     def __init__(self, name, age):
