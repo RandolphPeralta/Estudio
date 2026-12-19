@@ -13,7 +13,7 @@ class User:
         # TODO: Comprueba si old_password es correcta usando el método check_password
         # TODO: Si old_password es correcta, actualiza la contraseña privada a new_password y devuelve True
         # TODO: Si old_password es incorrecta, devuelve False sin cambiar la contraseña
-        if self.change_password(old_password):
+        if self.check_password(old_password):
             self.__password = new_password
             return True
         else:
