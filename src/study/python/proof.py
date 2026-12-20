@@ -1,44 +1,117 @@
-class BankAccount:
-    def __init__(self, balance):
-        self.__balance = balance  # Privado: no se puede modificar directamente
+class Device:
+    def __init__(self, brand):
+        # TODO: Guarda el parámetro brand como atributo de instancia (self.brand)
+        self.brand = brand
     
-    def deposit(self, amount):
-        if amount > 0:
-            self.__balance += amount
-            return True
-        return False
+    def power_on(self):
+        # TODO: Devuelve la cadena "Device powered on"
+        print("Device powered on")
+
+class Internet:
+    def connect(self):
+        # TODO: Devuelve la cadena "Connected to the internet"
+        print("Connected to the internet")
+
+class Smartphone(Device, Internet):
+    def __init__(self, brand, model):
+        # TODO: Llama al constructor de la clase padre (Device) con el parámetro brand usando super()
+        # TODO: Guarda el parámetro model como atributo de instancia (self.model)
+        super().__init__(brand)
+        self.model = model
     
-    def get_balance(self):
-        return self.__balance
+    def make_call(self, number: int):
+        # TODO: Devuelve una cadena con formato "Calling {number}" donde {number} es el valor del parámetro
+        print(f"Calling {number}")
 
-# Sin atributos privados:
-# account.__balance = -1000000  # ¡Desastre! Se permite un saldo negativo
+my_phone = Smartphone("Apple", "iPhone 13")
 
-# Con atributos privados:
-account = BankAccount(100)
-account.deposit(50)           # Seguro: validado
-print(account.get_balance())  # 150
+# TODO: Llama al método power_on() del smartphone e imprime su resultado
+my_phone.power_on()
+# TODO: Llama al método connect() del smartphone e imprime su resultado
+my_phone.connect()
+# TODO: Llama al método make_call() del smartphone con el parámetro "123-456-7890" e imprime su resultado
+my_phone.make_call("123-456-7890")
 
-class Person:
-    def __init__(self, name, age):
-        self.__name = name   # "private" - se le aplica la modificación de nombres
-        self.__age = age     # "private" - se le aplica la modificación de nombres
+
+
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
     
-    def get_name(self):
-        return self.__name
+#     def eat(self):
+#         return f"{self.name} is eating"
+
+# class Flyable:
+#     def fly(self):
+#         return f"{self.name} is flying"
+
+# class Bird(Animal, Flyable):
+#     def __init__(self, name, species):
+#         super().__init__(name)  # Llama al método __init__ de Animal
+#         self.species = species
     
-    def set_age(self, age):
-        if age >= 0:
-            self.__age = age
-        else:
-            print("Age must be positive!")
+#     def sing(self):
+#         return f"{self.name} is singing"
 
-person = Person("Charlie", 35)
-# Esto no funciona:
-# print(person.__name)  # AttributeError
+# sparrow = Bird("Sparrow", "House sparrow")
+# print(Bird.__mro__)  # Orden de resolución de métodos
 
-# Pero esto funciona (no recomendado):
-print(person._Person__name)  # Charlie
+#-----------------------------
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
+#         print(f"Animal created: {name}")
+# class Dog(Animal):
+#     def __init__(self, name, breed):
+#         super().__init__(name)  # Llama al __init__ de la clase padre
+#         self.breed = breed
+#         print(f"Dog breed set: {breed}")
+
+# buddy = Dog("Buddy", "Golden Retriever")
+# print(f"Name: {buddy.name}, Breed: {buddy.breed}")
+
+#----------------------
+# class BankAccount:
+#     def __init__(self, balance):
+#         self.__balance = balance  # Privado: no se puede modificar directamente
+    
+#     def deposit(self, amount):
+#         if amount > 0:
+#             self.__balance += amount
+#             return True
+#         return False
+    
+#     def get_balance(self):
+#         return self.__balance
+
+# # Sin atributos privados:
+# # account.__balance = -1000000  # ¡Desastre! Se permite un saldo negativo
+
+# # Con atributos privados:
+# account = BankAccount(100)
+# account.deposit(50)           # Seguro: validado
+# print(account.get_balance())  # 150
+
+# class Person:
+#     def __init__(self, name, age):
+#         self.__name = name   # "private" - se le aplica la modificación de nombres
+#         self.__age = age     # "private" - se le aplica la modificación de nombres
+    
+#     def get_name(self):
+#         return self.__name
+    
+#     def set_age(self, age):
+#         if age >= 0:
+#             self.__age = age
+#         else:
+#             print("Age must be positive!")
+
+# person = Person("Charlie", 35)
+# # Esto no funciona:
+# # print(person.__name)  # AttributeError
+
+# # Pero esto funciona (no recomendado):
+# print(person._Person__name)  # Charlie
 
 #----------------------
 # class Rectangle:
