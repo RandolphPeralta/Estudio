@@ -1,39 +1,91 @@
 class Device:
-    def __init__(self, brand):
-        # TODO: Guarda el parámetro brand como atributo de instancia (self.brand)
-        self.brand = brand
-    
+    # TODO: Implementa el método power_on
+    # TODO: Este método debe devolver la cadena "Device powered on"
     def power_on(self):
-        # TODO: Devuelve la cadena "Device powered on"
-        print("Device powered on")
+        return "Device powered on"
 
-class Internet:
-    def connect(self):
-        # TODO: Devuelve la cadena "Connected to the internet"
-        print("Connected to the internet")
+class Screen(Device):
+    # TODO: Sobrescribe el método power_on de la clase Device
+    # TODO: Este método debe devolver la cadena "Screen powered on"
+    def power_on(self):
+            return "Screen powered on"
 
-class Smartphone(Device, Internet):
-    def __init__(self, brand, model):
-        # TODO: Llama al constructor de la clase padre (Device) con el parámetro brand usando super()
-        # TODO: Guarda el parámetro model como atributo de instancia (self.model)
-        super().__init__(brand)
-        self.model = model
+class Computer(Device):
+    # TODO: Sobrescribe el método power_on de la clase Device
+    # TODO: Este método debe devolver la cadena "Computer powered on"
+    def power_on(self):
+        return "Computer powered on"
+
+class Laptop(Screen, Computer):
+    # TODO: Observa que Laptop hereda tanto de Screen como de Computer
+    # TODO: El orden de herencia es importante (primero Screen, luego Computer)
+    # TODO: No es necesario sobrescribir power_on(): se usará el MRO para determinar qué método llamar
+    pass
+
+def explain_mro(class_name):
+    # TODO: Imprime el MRO (orden de resolución de métodos) de la clase indicada
+    # TODO: Formato: "MRO for [class name]:" (nota: SIN espacio después de los dos puntos)
+    # TODO: Usa class_name.__name__ para obtener el nombre de la clase
+    # TODO: Usa class_name.__mro__ para obtener la tupla del MRO
+    # TODO: Imprime el nombre de cada clase del MRO en una línea distinta
+    # TODO: Crea una instancia de la clase
+    # TODO: Llama a power_on() en la instancia y guarda el resultado
+    # TODO: Imprime: "Power on result: [result]"
+    # TODO: Imprime una línea en blanco para mejorar la legibilidad
+    print(f"MRO for {class_name.__name__}:")
     
-    def make_call(self, number: int):
-        # TODO: Devuelve una cadena con formato "Calling {number}" donde {number} es el valor del parámetro
-        print(f"Calling {number}")
+    for cls in class_name.__mro__:
+        print(cls.__name__)
+        
+    instance = class_name()
+    result = instance.power_on()
+    
+    print(f"Power on result: {result}")
+    print()
 
-my_phone = Smartphone("Apple", "iPhone 13")
+# Prueba tu código
+# TODO: Llama a explain_mro() con cada clase: Device, Screen, Computer y Laptop
+explain_mro(Device)
+explain_mro(Screen)
+explain_mro(Computer)
+explain_mro(Laptop)
 
-# TODO: Llama al método power_on() del smartphone e imprime su resultado
-my_phone.power_on()
-# TODO: Llama al método connect() del smartphone e imprime su resultado
-my_phone.connect()
-# TODO: Llama al método make_call() del smartphone con el parámetro "123-456-7890" e imprime su resultado
-my_phone.make_call("123-456-7890")
+#--------------------------------
+# class Device:
+#     def __init__(self, brand):
+#         # TODO: Guarda el parámetro brand como atributo de instancia (self.brand)
+#         self.brand = brand
+    
+#     def power_on(self):
+#         # TODO: Devuelve la cadena "Device powered on"
+#         print("Device powered on")
 
+# class Internet:
+#     def connect(self):
+#         # TODO: Devuelve la cadena "Connected to the internet"
+#         print("Connected to the internet")
 
+# class Smartphone(Device, Internet):
+#     def __init__(self, brand, model):
+#         # TODO: Llama al constructor de la clase padre (Device) con el parámetro brand usando super()
+#         # TODO: Guarda el parámetro model como atributo de instancia (self.model)
+#         super().__init__(brand)
+#         self.model = model
+    
+#     def make_call(self, number: int):
+#         # TODO: Devuelve una cadena con formato "Calling {number}" donde {number} es el valor del parámetro
+#         print(f"Calling {number}")
 
+# my_phone = Smartphone("Apple", "iPhone 13")
+
+# # TODO: Llama al método power_on() del smartphone e imprime su resultado
+# my_phone.power_on()
+# # TODO: Llama al método connect() del smartphone e imprime su resultado
+# my_phone.connect()
+# # TODO: Llama al método make_call() del smartphone con el parámetro "123-456-7890" e imprime su resultado
+# my_phone.make_call("123-456-7890")
+
+#---------------------------
 # class Animal:
 #     def __init__(self, name):
 #         self.name = name
