@@ -1,24 +1,61 @@
-class Duck:
-    def swim(self):
-        return "Duck swimming"
+from abc import ABC, abstractmethod
+
+class Drawable(ABC):
+    @abstractmethod
+    def draw(self):
+        pass
+    @abstractmethod
+    def resize(self, width, height):
+        pass
+
+class Circle(Drawable):
+    def __init__(self, radius):
+        self.radius = radius
+    def draw(self):
+        return "Drawing a circle"
+    def resize(self, width, height):
+        self.radius = min(width, height) / 2
+        return f"Resized circle to radius {self.radius}"
+
+class Rectangle(Drawable):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    def draw(self):
+        return "Drawing a rectangle"
+    def resize(self, width, height):
+        self.width = width
+        self.height = height
+        return f"Resized rectangle to {width}x{height}"
+
+shapes = [Circle(5), Rectangle(3, 4)]
+for shape in shapes:
+    print(shape.draw())
+    print(shape.resize(10, 8))
+
+#----------------------
+# class Duck:
+#     def swim(self):
+#         return "Duck swimming"
     
-    def quack(self):
-        return "Quack!"
+#     def quack(self):
+#         return "Quack!"
 
-class Person:
-    def swim(self):
-        return "Person swimming"
+# class Person:
+#     def swim(self):
+#         return "Person swimming"
     
-    # def quack(self):
-    #     return "Person imitating a duck: Quack!"
+#     def quack(self):
+#         return "Person imitating a duck: Quack!"
 
-def make_it_swim_and_quack(duck_like_object):
-    print(duck_like_object.swim())
-    print(duck_like_object.quack())
+# def make_it_swim_and_quack(duck_like_object):
+#     print(duck_like_object.swim())
+#     print(duck_like_object.quack())
 
-make_it_swim_and_quack(Duck())
-make_it_swim_and_quack(Person())
+# make_it_swim_and_quack(Duck())
+# make_it_swim_and_quack(Person())
 
+#------------------
 # class Device:
 #     # TODO: Implementa el método power_on
 #     # TODO: Este método debe devolver la cadena "Device powered on"
