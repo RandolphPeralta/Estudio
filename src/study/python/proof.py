@@ -1,37 +1,108 @@
 from abc import ABC, abstractmethod
 
-class Drawable(ABC):
+class Shape(ABC):
     @abstractmethod
-    def draw(self):
+    def area(self):
+        # TODO: Define un método abstracto para calcular el área
+        # Este método será implementado por las clases hijas
         pass
+    
     @abstractmethod
-    def resize(self, width, height):
+    def perimeter(self):
+        # TODO: Define un método abstracto para calcular el perímetro
+        # Este método será implementado por las clases hijas
         pass
+    
+    def describe(self):
+        # TODO: Implementa un método concreto que devuelva una descripción
+        # La descripción debe ser exactamente: "This is a shape with area [area] and perimeter [perimeter]"
+        # Usa self.area() y self.perimeter() para obtener los valores
+        return "This is a shape with area {self.area()} and perimeter {self.perimeter()}"
 
-class Circle(Drawable):
+# TODO: Importa el módulo math para pi
+import math
+
+class Circle(Shape):
     def __init__(self, radius):
+        # TODO: Inicializa Circle con el radio dado
+        # Guarda el radio como atributo de instancia
         self.radius = radius
-    def draw(self):
-        return "Drawing a circle"
-    def resize(self, width, height):
-        self.radius = min(width, height) / 2
-        return f"Resized circle to radius {self.radius}"
+    
+    def area(self):
+        # TODO: Implementa el método area para un círculo
+        # Fórmula: π * radius²
+        # Usa math.pi para el valor de π
+        return math.pi * self.radius **2
+    
+    def perimeter(self):
+        # TODO: Implementa el método perimeter para un círculo
+        # Fórmula: 2 * π * radius
+        # Usa math.pi para el valor de π
+        return 2 * math.pi * self.radius
+    
+    def __str__(self):
+        # TODO: Sobrescribe el método __str__ para devolver una descripción
+        # La descripción debe ser exactamente: "Circle with radius [radius]"
+        return f"Circle with radius {self.radius}"
 
-class Rectangle(Drawable):
+class Rectangle(Shape):
     def __init__(self, width, height):
+        # TODO: Inicializa Rectangle con los valores dados de width y height
+        # Guarda width y height como atributos de instancia
         self.width = width
         self.height = height
-    def draw(self):
-        return "Drawing a rectangle"
-    def resize(self, width, height):
-        self.width = width
-        self.height = height
-        return f"Resized rectangle to {width}x{height}"
+    
+    def area(self):
+        # TODO: Implementa el método area para un rectángulo
+        # Fórmula: width * height
+        return self.width * self.height
+    
+    def perimeter(self):
+        # TODO: Implementa el método perimeter para un rectángulo
+        # Fórmula: 2 * (width + height)
+        return 2 * (self.width + self.height)
+    
+    def __str__(self):
+        # TODO: Sobrescribe el método __str__ para devolver una descripción
+        # La descripción debe ser exactamente: "Rectangle with width [width] and height [height]"
+        return f"Rectangle with width {self.width} and height {self.height}"
 
-shapes = [Circle(5), Rectangle(3, 4)]
-for shape in shapes:
-    print(shape.draw())
-    print(shape.resize(10, 8))
+
+#----------------------
+# from abc import ABC, abstractmethod
+
+# class Drawable(ABC):
+#     @abstractmethod
+#     def draw(self):
+#         pass
+#     @abstractmethod
+#     def resize(self, width, height):
+#         pass
+
+# class Circle(Drawable):
+#     def __init__(self, radius):
+#         self.radius = radius
+#     def draw(self):
+#         return "Drawing a circle"
+#     def resize(self, width, height):
+#         self.radius = min(width, height) / 2
+#         return f"Resized circle to radius {self.radius}"
+
+# class Rectangle(Drawable):
+#     def __init__(self, width, height):
+#         self.width = width
+#         self.height = height
+#     def draw(self):
+#         return "Drawing a rectangle"
+#     def resize(self, width, height):
+#         self.width = width
+#         self.height = height
+#         return f"Resized rectangle to {width}x{height}"
+
+# shapes = [Circle(5), Rectangle(3, 4)]
+# for shape in shapes:
+#     print(shape.draw())
+#     print(shape.resize(10, 8))
 
 #----------------------
 # class Duck:
