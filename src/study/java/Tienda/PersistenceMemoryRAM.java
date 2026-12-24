@@ -16,8 +16,8 @@ public class PersistenceMemoryRAM<T> implements IPersistence<T>{
 
     @Override
     public boolean create(T some) {
-        memory.add(some);
-        return true;
+        return memory.add(some);
+        
     }
 
     @Override
