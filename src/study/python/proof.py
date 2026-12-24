@@ -1,19 +1,135 @@
-class Persona:
-    def __init__(self, nombre):
-        self._nombre = nombre
+class Counter:
+    def __init__(self, initial_value=0):
+        # TODO: Inicializa el contador con el parámetro initial_value
+        # TODO: Guarda initial_value como un atributo de instancia llamado 'count'
+        self.count = initial_value
+    
+    def __str__(self):
+        # TODO: Devuelve una representación del contador como cadena de texto
+        # TODO: El formato debe ser exactamente "Count: {self.count}"
+        return f"Count: {self.count}"
+    
+    def __add__(self, other):
+        # TODO: Implementa la suma entre un Counter y un número
+        # TODO: Devuelve una nueva instancia de Counter con count = self.count + other
+        # TODO: Esto permite expresiones como: counter + 5
+        return Counter(self.count + other)
 
-    @property
-    def nombre(self):
-        return self._nombre
+# Gestor completo de casos de prueba
+test_case = input()
 
-    @nombre.deleter
-    def nombre(self):
-        print("Eliminando nombre...")
-        del self._nombre
+if test_case == "init_test":
+    # TODO: Prueba la inicialización con el valor predeterminado
+    # Crea un contador sin argumentos e imprímelo
+    # Salida esperada: "Count: 0"
+    counter_case = Counter()
+    print(counter_case)
 
-p = Persona("Ana")
-del p.nombre  # Activa el método decorado con @nombre.deleter
+elif test_case == "init_with_value":
+    # TODO: Prueba la inicialización con un valor específico
+    # Crea un contador con el valor inicial 10 e imprímelo
+    # Nota: print() llama implícitamente a __str__, pero aquí nos centramos en probar __init__
+    # Salida esperada: "Count: 10"
+    counter_case = Counter(10)
+    print(counter_case)
 
+
+elif test_case == "addition":
+    # TODO: Prueba la operación de suma
+    # Crea un contador con el valor 3, súmale 7 e imprime el resultado
+    # Salida esperada: "Count: 10"
+    counter_case = Counter(3)
+    result = counter_case + 7
+    print(str(result))
+
+
+elif test_case == "chained_addition":
+    # TODO: Prueba las operaciones de suma encadenadas
+    # Crea un contador con valor 1, súmale 2, luego suma 3 al resultado e imprímelo
+    # Salida esperada: "Count: 6"
+    counter_case = Counter(1)
+    result = counter_case + 2 + 3
+    print(result)
+
+elif test_case == "negative_values":
+    # TODO: Prueba con valores negativos
+    # Crea un contador con valor -5 e imprímelo
+    # Luego súmale -3 e imprime el resultado
+    # Salidas esperadas: "Count: -5" y "Count: -8"
+    counter_case = Counter(-5)
+    print(counter_case)
+    result = counter_case + (-3)
+    print(result)
+
+elif test_case == "zero_value":
+    # TODO: Prueba con valores cero
+    # Crea un contador con valor 0, súmale 0 e imprímelo
+    # Salida esperada: "Count: 0"
+    counter_case = Counter(0)
+    result = counter_case + 0
+    print(result)
+
+elif test_case == "large_values":
+    # TODO: Prueba con valores grandes
+    # Crea un contador con valor 1000000 y súmale 9000000
+    # Salida esperada: "Count: 10000000"
+    counter_case = Counter(1000000)
+    result = counter_case + 9000000
+    print(result)
+
+elif test_case == "multiple_counters":
+    # TODO: Prueba la interacción entre varios contadores
+    # Crea counter1 con valor 5 y counter2 con valor 10
+    # Imprime ambos contadores
+    # Salidas esperadas: "Count: 5" y "Count: 10"
+    counter1 = Counter(5)
+    counter2 = Counter(10)
+    print(counter1)
+    print(counter2)
+
+elif test_case == "type_validation":
+    # TODO: Prueba la suma de diferentes tipos
+    # Intenta sumar un float (2.5) a un contador con valor 5
+    # Salida esperada: "Count: 7.5"
+    counter_case = Counter(5)
+    result = counter_case + 2.5
+    print(result)
+    
+
+# class Book:
+#     def __init__(self, title, author, pages):
+#         self.title = title
+#         self.author = author
+#         self.pages = pages
+    
+#     def __str__(self):
+#         return f"{self.title} by {self.author}"
+    
+#     def __len__(self):
+#         return self.pages
+
+# my_book = Book("Python Programming", "John Smith", 350)
+# print(len(my_book))   # Llama a __len__ automáticamente
+
+# print(my_book)        # Llama a __str__ automáticamente
+# print(str(my_book))   # También llama a __str__
+
+#------------------------------
+# class Persona:
+#     def __init__(self, nombre):
+#         self._nombre = nombre
+
+#     @property
+#     def nombre(self):
+#         return self._nombre
+
+#     @nombre.deleter
+#     def nombre(self):
+#         print("Eliminando nombre...")
+#         del self._nombre
+
+# p = Persona("Ana")
+# del p.nombre  # Activa el método decorado con @nombre.deleter
 
 # class Player:
 #     def __init__(self, name):
