@@ -1,71 +1,124 @@
-from abc import ABC, abstractmethod
+class Persona:
+    def __init__(self, nombre):
+        self._nombre = nombre
 
-class Shape(ABC):
-    @abstractmethod
-    def area(self):
-        # TODO: Define un método abstracto para calcular el área
-        # Este método será implementado por las clases hijas
-        pass
-    
-    @abstractmethod
-    def perimeter(self):
-        # TODO: Define un método abstracto para calcular el perímetro
-        # Este método será implementado por las clases hijas
-        pass
-    
-    def describe(self):
-        # TODO: Implementa un método concreto que devuelva una descripción
-        # La descripción debe ser exactamente: "This is a shape with area [area] and perimeter [perimeter]"
-        # Usa self.area() y self.perimeter() para obtener los valores
-        return "This is a shape with area {self.area()} and perimeter {self.perimeter()}"
+    @property
+    def nombre(self):
+        return self._nombre
 
-# TODO: Importa el módulo math para pi
-import math
+    @nombre.deleter
+    def nombre(self):
+        print("Eliminando nombre...")
+        del self._nombre
 
-class Circle(Shape):
-    def __init__(self, radius):
-        # TODO: Inicializa Circle con el radio dado
-        # Guarda el radio como atributo de instancia
-        self.radius = radius
-    
-    def area(self):
-        # TODO: Implementa el método area para un círculo
-        # Fórmula: π * radius²
-        # Usa math.pi para el valor de π
-        return math.pi * self.radius **2
-    
-    def perimeter(self):
-        # TODO: Implementa el método perimeter para un círculo
-        # Fórmula: 2 * π * radius
-        # Usa math.pi para el valor de π
-        return 2 * math.pi * self.radius
-    
-    def __str__(self):
-        # TODO: Sobrescribe el método __str__ para devolver una descripción
-        # La descripción debe ser exactamente: "Circle with radius [radius]"
-        return f"Circle with radius {self.radius}"
+p = Persona("Ana")
+del p.nombre  # Activa el método decorado con @nombre.deleter
 
-class Rectangle(Shape):
-    def __init__(self, width, height):
-        # TODO: Inicializa Rectangle con los valores dados de width y height
-        # Guarda width y height como atributos de instancia
-        self.width = width
-        self.height = height
+
+# class Player:
+#     def __init__(self, name):
+#         self.name = name
+#         self._score = 0
+#         self._level = 1
     
-    def area(self):
-        # TODO: Implementa el método area para un rectángulo
-        # Fórmula: width * height
-        return self.width * self.height
+#     @property
+#     def score(self):
+#         return self._score
     
-    def perimeter(self):
-        # TODO: Implementa el método perimeter para un rectángulo
-        # Fórmula: 2 * (width + height)
-        return 2 * (self.width + self.height)
+#     @score.setter
+#     def score(self, value):
+#         if value >= 0:
+#             self._score = value
+#             self._level = (value // 1000) + 1
+#         else:
+#             raise ValueError("Score cannot be negative")
     
-    def __str__(self):
-        # TODO: Sobrescribe el método __str__ para devolver una descripción
-        # La descripción debe ser exactamente: "Rectangle with width [width] and height [height]"
-        return f"Rectangle with width {self.width} and height {self.height}"
+#     @score.deleter
+#     def score(self):
+#         print(f"Resetting {self.name}'s progress")
+#         self._score = 0
+#         self._level = 1
+    
+#     @property
+#     def level(self):
+#         return self._level
+
+# player = Player("Alice")
+# player.score = 2500
+# print(f"Score: {player.score}, Level: {player.level}")  # Score: 2500, Level: 3
+
+# del player.score
+# print(f"Score: {player.score}, Level: {player.level}")  # Score: 0, Level: 1
+
+#---------------------------
+# from abc import ABC, abstractmethod
+
+# class Shape(ABC):
+#     @abstractmethod
+#     def area(self):
+#         # TODO: Define un método abstracto para calcular el área
+#         # Este método será implementado por las clases hijas
+#         pass
+    
+#     @abstractmethod
+#     def perimeter(self):
+#         # TODO: Define un método abstracto para calcular el perímetro
+#         # Este método será implementado por las clases hijas
+#         pass
+    
+#     def describe(self):
+#         # TODO: Implementa un método concreto que devuelva una descripción
+#         # La descripción debe ser exactamente: "This is a shape with area [area] and perimeter [perimeter]"
+#         # Usa self.area() y self.perimeter() para obtener los valores
+#         return "This is a shape with area {self.area()} and perimeter {self.perimeter()}"
+
+# # TODO: Importa el módulo math para pi
+# import math
+
+# class Circle(Shape):
+#     def __init__(self, radius):
+#         # TODO: Inicializa Circle con el radio dado
+#         # Guarda el radio como atributo de instancia
+#         self.radius = radius
+    
+#     def area(self):
+#         # TODO: Implementa el método area para un círculo
+#         # Fórmula: π * radius²
+#         # Usa math.pi para el valor de π
+#         return math.pi * self.radius **2
+    
+#     def perimeter(self):
+#         # TODO: Implementa el método perimeter para un círculo
+#         # Fórmula: 2 * π * radius
+#         # Usa math.pi para el valor de π
+#         return 2 * math.pi * self.radius
+    
+#     def __str__(self):
+#         # TODO: Sobrescribe el método __str__ para devolver una descripción
+#         # La descripción debe ser exactamente: "Circle with radius [radius]"
+#         return f"Circle with radius {self.radius}"
+
+# class Rectangle(Shape):
+#     def __init__(self, width, height):
+#         # TODO: Inicializa Rectangle con los valores dados de width y height
+#         # Guarda width y height como atributos de instancia
+#         self.width = width
+#         self.height = height
+    
+#     def area(self):
+#         # TODO: Implementa el método area para un rectángulo
+#         # Fórmula: width * height
+#         return self.width * self.height
+    
+#     def perimeter(self):
+#         # TODO: Implementa el método perimeter para un rectángulo
+#         # Fórmula: 2 * (width + height)
+#         return 2 * (self.width + self.height)
+    
+#     def __str__(self):
+#         # TODO: Sobrescribe el método __str__ para devolver una descripción
+#         # La descripción debe ser exactamente: "Rectangle with width [width] and height [height]"
+#         return f"Rectangle with width {self.width} and height {self.height}"
 
 
 #----------------------
