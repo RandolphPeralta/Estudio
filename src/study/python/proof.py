@@ -1,24 +1,56 @@
-class Vector:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
+class CustomList:
+    def __init__(self, items):
+        self.items = items
     
-    def __add__(self, other):
-        return Vector(self.x + other.x, self.y + other.y)
+    def __len__(self):
+        return len(self.items)
     
-    def __mul__(self, scalar):
-        return Vector(self.x * scalar, self.y * scalar)
+    def __getitem__(self, index):
+        return self.items[index]
     
-    def __str__(self):
-        return f"Vector({self.x}, {self.y})"
+    def __setitem__(self, index, value):
+        self.items[index] = value
+    
+    def __iter__(self):
+        return iter(self.items)
+    
+    def __contains__(self, item):
+        return item in self.items
 
-v1 = Vector(2, 3)
-v2 = Vector(5, 7)
-result = v1 + v2  # Llama a v1.__add__(v2)
-print(result)
+my_list = CustomList([1, 2, 3, 4])
+print(len(my_list))  # 4
 
-scaled = v1 * 3   # Llama a v1.__mul__(3)
-print(scaled)
+print(my_list[2])    # 3
+print(my_list[0])    # 1
+
+print(3 in my_list)     # True
+print(100 in my_list)   # False
+
+for item in my_list:
+    print(item)
+
+#-----------------------------
+# class Vector:
+#     def __init__(self, x, y):
+#         self.x = x
+#         self.y = y
+    
+#     def __add__(self, other):
+#         return Vector(self.x + other.x, self.y + other.y)
+    
+#     def __mul__(self, scalar):
+#         return Vector(self.x * scalar, self.y * scalar)
+    
+#     def __str__(self):
+#         return f"Vector({self.x}, {self.y})"
+
+# v1 = Vector(2, 3)
+# v2 = Vector(5, 7)
+# result = v1 + v2  # Llama a v1.__add__(v2)
+# print(result)
+
+# scaled = v1 * 3   # Llama a v1.__mul__(3)
+# print(scaled)
 
 #-------------------------------------
 # class Counter:
