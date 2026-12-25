@@ -1,33 +1,48 @@
-class CustomList:
-    def __init__(self, items):
-        self.items = items
-    
-    def __len__(self):
-        return len(self.items)
-    
-    def __getitem__(self, index):
-        return self.items[index]
-    
-    def __setitem__(self, index, value):
-        self.items[index] = value
-    
-    def __iter__(self):
-        return iter(self.items)
-    
-    def __contains__(self, item):
-        return item in self.items
+class Engine:
+    def start(self):
+        return "Engine started"
 
-my_list = CustomList([1, 2, 3, 4])
-print(len(my_list))  # 4
+class Car:  # Car "has an" Engine
+    def __init__(self):
+        self.engine = Engine()  # Composición
+    
+    def start(self):
+        return self.engine.start()
 
-print(my_list[2])    # 3
-print(my_list[0])    # 1
+car = Car()
+print(car.start())  # Utiliza el motor integrado
 
-print(3 in my_list)     # True
-print(100 in my_list)   # False
+#-------------------
+# class CustomList:
+#     def __init__(self, items):
+#         self.items = items
+    
+#     def __len__(self):
+#         return len(self.items)
+    
+#     def __getitem__(self, index):
+#         return self.items[index]
+    
+#     def __setitem__(self, index, value):
+#         self.items[index] = value
+    
+#     def __iter__(self):
+#         return iter(self.items)
+    
+#     def __contains__(self, item):
+#         return item in self.items
 
-for item in my_list:
-    print(item)
+# my_list = CustomList([1, 2, 3, 4])
+# print(len(my_list))  # 4
+
+# print(my_list[2])    # 3
+# print(my_list[0])    # 1
+
+# print(3 in my_list)     # True
+# print(100 in my_list)   # False
+
+# for item in my_list:
+#     print(item)
 
 #-----------------------------
 # class Vector:
