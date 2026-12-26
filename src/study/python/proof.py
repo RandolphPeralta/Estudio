@@ -1,16 +1,71 @@
-class Engine:
-    def start(self):
-        return "Engine started"
-
-class Car:  # Car "has an" Engine
-    def __init__(self):
-        self.engine = Engine()  # Composición
+class MyContext:
+    def __enter__(self):
+        print("Entering the context")
+        return self
     
-    def start(self):
-        return self.engine.start()
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print("Exiting the context")
+        return False  # No suprimas las excepciones
 
-car = Car()
-print(car.start())  # Utiliza el motor integrado
+with MyContext() as ctx:
+    print("Inside the context")
+
+#--------------------------
+# def loud_greet(cls):
+#     original_greet = cls.greet  # Guarda el método original
+
+#     def new_greet(self):
+#         result = original_greet(self)  # Llama al original
+#         return result.upper()          # Mejora el resultado
+
+#     cls.greet = new_greet  # Reemplaza con la versión envuelta
+#     return cls
+
+# @loud_greet
+# class EnhancedPerson:
+#     def __init__(self, name):
+#         self.name = name
+
+#     def greet(self):
+#         return f"Hello, my name is {self.name}"
+
+# person = EnhancedPerson("Alice")
+# print(person.greet())  # HELLO, MY NAME IS ALICE
+
+
+# def add_farewell(cls):
+#     def farewell(self):
+#         return f"Goodbye from {self.name}"
+    
+#     cls.farewell = farewell  # Añade el método a la clase
+#     return cls
+
+# @add_farewell
+# class EnhancedPerson:
+#     def __init__(self, name):
+#         self.name = name
+        
+#     def greet(self):
+#         return f"Hello, my name is {self.name}"
+
+# person = EnhancedPerson("Alice")
+# print(person.greet())     # Hola, me llamo Alice
+# print(person.farewell())  # Adiós de parte de Alice
+
+#----------------------
+# class Engine:
+#     def start(self):
+#         return "Engine started"
+
+# class Car:  # Car "has an" Engine
+#     def __init__(self):
+#         self.engine = Engine()  # Composición
+    
+#     def start(self):
+#         return self.engine.start()
+
+# car = Car()
+# print(car.start())  # Utiliza el motor integrado
 
 #-------------------
 # class CustomList:
