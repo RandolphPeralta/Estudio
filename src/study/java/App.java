@@ -6,10 +6,21 @@ public class App {
 
         Set<String> superheroes = new HashSet<>();
         superheroes.add("Superman");
-        System.out.println(superheroes);
+        superheroes.add("Flash");
+        superheroes.add("Batman");
+        superheroes.add("Wonderwoman");
+
+        if (superheroes.contains("Superman")){
+            System.out.println("Superman esta en la fiesta");
+        } else {
+            System.out.println("Superman NO esta en la fiesta");
+        }
+
+        superheroes.remove("Batman");
+
+         System.out.println(superheroes);
         
-        
-        
+        //------------------------------------------------------------
         // double numero1 = 5;
         // double numero2 = 2;
         // double resultado;
