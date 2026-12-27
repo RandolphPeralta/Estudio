@@ -1,14 +1,63 @@
-class MyContext:
-    def __enter__(self):
-        print("Entering the context")
-        return self
-    
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        print("Exiting the context")
-        return False  # No suprimas las excepciones
+class Logger:
+    def log(self, level, *messages, **options):
+        timestamp = options.get('timestamp', False)
+        color = options.get('color', 'default')
+        
+        if timestamp:
+            print("[2024-01-01 12:00:00]", end=" ")
+        print(f"[{level}]", end=" ")
+        for message in messages:
+            print(message, end=" ")
 
-with MyContext() as ctx:
-    print("Inside the context")
+logger = Logger()
+logger.log("INFO", "User", "logged", "in", timestamp=True, color="green")
+
+class Person:
+    def __init__(self, name, **kwargs):
+        self.name = name
+        self.details = kwargs
+    
+    def show_info(self):
+        print(f"Name: {self.name}")
+        for key, value in self.details.items():
+            print(f"{key}: {value}")
+
+person = Person("Alice", age=25, city="New York", job="Engineer")
+person.show_info()
+
+#------------------------
+# class Logger:
+#     def log_message(self, level, *messages):
+#         print(f"[{level}]", end=" ")
+#         for message in messages:
+#             print(message, end=" ")
+#         print()
+
+# logger = Logger()
+# logger.log_message("INFO", "User", "logged", "in")
+
+# class Calculator:
+#     def add_numbers(self, *args):
+#         return sum(args)
+
+# calc = Calculator()
+# result1 = calc.add_numbers(1, 2, 3)  # 6
+# result2 = calc.add_numbers(10, 20, 30, 40, 50)  # 150
+# result3 = calc.add_numbers()
+# print(result3)
+
+#-------------------------
+# class MyContext:
+#     def __enter__(self):
+#         print("Entering the context")
+#         return self
+    
+#     def __exit__(self, exc_type, exc_val, exc_tb):
+#         print("Exiting the context")
+#         return False  # No suprimas las excepciones
+
+# with MyContext() as ctx:
+#     print("Inside the context")
 
 #--------------------------
 # def loud_greet(cls):
