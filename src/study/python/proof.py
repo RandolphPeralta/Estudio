@@ -1,29 +1,82 @@
-class Logger:
-    def log(self, level, *messages, **options):
-        timestamp = options.get('timestamp', False)
-        color = options.get('color', 'default')
-        
-        if timestamp:
-            print("[2024-01-01 12:00:00]", end=" ")
-        print(f"[{level}]", end=" ")
-        for message in messages:
-            print(message, end=" ")
-
-logger = Logger()
-logger.log("INFO", "User", "logged", "in", timestamp=True, color="green")
-
-class Person:
-    def __init__(self, name, **kwargs):
-        self.name = name
-        self.details = kwargs
+class Subject:
+    def __init__(self):
+        self._observers = []
     
-    def show_info(self):
-        print(f"Name: {self.name}")
-        for key, value in self.details.items():
-            print(f"{key}: {value}")
+    def attach(self, observer):
+        self._observers.append(observer)
+        
+    def detach(self, observer):
+        self._observers.remove(observer)
+        
+    def notify(self, data):
+        for observer in self._observers:
+            observer.update(data)
+            
+class Observer:
+    def update(self, data):
+        pass
 
-person = Person("Alice", age=25, city="New York", job="Engineer")
-person.show_info()
+# Escribe aquí tu clase WeatherStation
+class WeatherStation(Subject):
+    def __init__(self):
+        super().__init__()
+        self._temperature = 0
+
+    def set_temperature(self, temperature):
+        self._temperature = temperature
+        return self.notify(self._temperature)
+
+    def get_temperature(self):
+        return self._temperature
+
+# Escribe aquí tu clase WeatherDisplay
+
+class WeatherDisplay(Observer):
+    def __init__(self, name):
+        self.name = name
+
+    def update(self, temperature):
+        return f"Display {self.name}: Current temperature is {temperature}C"
+
+# Create weather station and displays
+station = WeatherStation()
+phone_display = WeatherDisplay("Phone")
+tablet_display = WeatherDisplay("Tablet")
+
+# Attach displays to station
+station.attach(phone_display)
+station.attach(tablet_display)
+
+# Update temperature - both displays will be notified
+station.set_temperature(25.5)
+
+#----------------------------
+# class Logger:
+#     def log(self, level, *messages, **options):
+#         timestamp = options.get('timestamp', False)
+#         color = options.get('color', 'default')
+        
+#         if timestamp:
+#             print("[2024-01-01 12:00:00]", end=" ")
+#         print(f"[{level}]", end=" ")
+#         for message in messages:
+#             print(message, end=" ")
+
+# logger = Logger()
+# logger.log("INFO", "User", "logged", "in", timestamp=True, color="green")
+
+# class Person:
+#     def __init__(self, name, **kwargs):
+#         self.name = name
+#         self.details = kwargs
+    
+#     def show_info(self):
+#         print(f"Name: {self.name}")
+#         for key, value in self.details.items():
+#             print(f"{key}: {value}")
+
+# person = Person("Alice", age=25, city="New York", job="Engineer")
+# person.show_info()
 
 #------------------------
 # class Logger:
