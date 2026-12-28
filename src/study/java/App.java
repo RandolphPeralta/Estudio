@@ -1,10 +1,15 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 public class App {
     public static void main(String[] args) throws Exception {
 
-        Set<String> superheroes = new HashSet<>();
+        // Set<String> superheroes = new HashSet<>();
+        List<String> superheroes = new ArrayList<>();
         superheroes.add("Superman");
         superheroes.add("Flash");
         superheroes.add("Batman");
@@ -18,7 +23,13 @@ public class App {
 
         superheroes.remove("Batman");
 
-         System.out.println(superheroes);
+        if (superheroes.isEmpty()){
+            System.out.println("La fiesta esta vacia");
+        }
+
+        for (String superheroe : superheroes) {
+            System.out.println(superheroe);
+        }
         
         //------------------------------------------------------------
         // double numero1 = 5;
