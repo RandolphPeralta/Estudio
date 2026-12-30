@@ -16,7 +16,7 @@ import java.util.TreeMap;
 
 public class App {
     public static void main(String[] args) throws Exception {
-         Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         System.out.println("Bienvenido a la verdureria");
         Map<String, Double> inventario = new LinkedHashMap<>();
         
@@ -50,6 +50,7 @@ public class App {
 
         System.out.println("La cantidad de mercaderia es: " + inventario.size());
         sc.close();
+
 
         //-------------------------------------
         
