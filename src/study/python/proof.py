@@ -1,393 +1,460 @@
-from abc import ABC, abstractmethod
-
-class DataProcessor(ABC):
-    """Modern interface for data processing components."""
-    
-    @abstractmethod
-    def process_data(self, data):
-        """Process the provided data."""
-        pass
+class Library:
+    def __init__(self, name):
+        # TODO: Inicializa la clase Library con el parámetro name proporcionado
+        # TODO: Guarda el parámetro name como un atributo de instancia llamado 'name'
+        # TODO: Inicializa una lista vacía llamada 'books' como atributo de instancia
+        # TODO: Inicializa una lista vacía llamada 'users' como atributo de instancia
+        self.name = name
+        self.books = []
+        self.users = []
         
-    @abstractmethod
-    def get_results(self):
-        """Retrieve the processed results."""
-        pass
+    def __str__(self):
+        # TODO: Implementa el método de representación como cadena
+        # TODO: Devuelve una cadena con formato que incluya:
+        #       - El nombre de la biblioteca
+        #       - El número de libros (usa len(self.books))
+        #       - El número de usuarios (usa len(self.users))
+        # TODO: El formato debe ser: "[name] Library with [number of books] books and [number of users] users"
+        return f"{self.name} Library with {len(self.books)} books and {len(self.users)} users"
 
-
-class DataVisualizer(ABC):
-    """Modern interface for data visualization components."""
-    
-    @abstractmethod
-    def visualize(self, data):
-        """Create a visualization of the data."""
-        pass
-        
-    @abstractmethod
-    def export_visualization(self, filename):
-        """Export the visualization to a file."""
-        pass
-
-# Este archivo simula un sistema heredado con interfaces incompatibles
-# NO MODIFIQUES ESTE ARCHIVO: representa código que no puedes cambiar
-
-class LegacyDataAnalyzer:
-    """Legacy class for data analysis with incompatible interface."""
-    
-    def __init__(self):
-        self.data = None
-        self.analysis_complete = False
-        self.results = {}
-    
-    def load_data(self, data_points):
-        """Load data into the analyzer."""
-        self.data = data_points
-        print("Legacy analyzer: Data loaded successfully")
-        return True
-    
-    def run_analysis(self):
-        """Run the analysis process."""
-        if not self.data:
-            print("Legacy analyzer: No data to analyze")
-            return False
-            
-        # Simular el análisis
-        self.results = {
-            'mean': sum(self.data) / len(self.data),
-            'max': max(self.data),
-            'min': min(self.data)
-        }
-        self.analysis_complete = True
-        print("Legacy analyzer: Analysis complete")
-        return True
-    
-    def fetch_results(self):
-        """Get the analysis results."""
-        if not self.analysis_complete:
-            print("Legacy analyzer: Analysis not yet complete")
-            return None
-        return self.results
-
-class LegacyChartGenerator:
-    """Legacy class for chart generation with incompatible interface."""
-    
-    def __init__(self):
-        self.chart_data = None
-        self.chart_type = None
-        self.chart_created = False
-    
-    def initialize_chart(self, chart_type):
-        """Set up the chart with a specific type."""
-        self.chart_type = chart_type
-        self.chart_created = False
-        print(f"Legacy chart generator: Initialized {chart_type} chart")
-    
-    def add_data_series(self, data):
-        """Add data to the chart."""
-        self.chart_data = data
-        print("Legacy chart generator: Data series added")
-    
-    def render(self):
-        """Generate the chart."""
-        if not self.chart_type or self.chart_data is None:
-            print("Legacy chart generator: Cannot render without chart type and data")
-            return False
-            
-        self.chart_created = True
-        print(f"Legacy chart generator: {self.chart_type} chart rendered with {len(self.chart_data)} data points")
-        return True
-    
-    def save_chart(self, file_path):
-        """Save the chart to a file."""
-        if not self.chart_created:
-            print("Legacy chart generator: No chart to save")
-            return False
-            
-        print(f"Legacy chart generator: Chart saved to {file_path}")
-        return True
-
-# from interfaces import DataProcessor, DataVisualizer
-# from legacy_system import LegacyDataAnalyzer, LegacyChartGenerator
-
-class LegacyDataAnalyzerAdapter(DataProcessor):
-    """Adapter for LegacyDataAnalyzer to work with the DataProcessor interface."""
-    
-    def __init__(self):
-        # TODO: Initialize el adaptador con una instancia de LegacyDataAnalyzer
-        # TODO: Crea self.legacy_analyzer como un objeto LegacyDataAnalyzer
-        self.legacy_analyzer = LegacyDataAnalyzer()
-        
-    def process_data(self, data):
-        """Process data using the legacy analyzer."""
-        # TODO: Implementa la validación de datos para garantizar que data sea una lista
-        # TODO: Si no es una lista, lanza ValueError("Data must be a list of numeric values")
-        # TODO: Comprueba que todos los elementos de data sean numéricos (int o float)
-        # TODO: Si algún elemento no es numérico, lanza ValueError("All data items must be numeric")
-        # TODO: Usa legacy_analyzer.load_data() para cargar los datos
-        # TODO: Usa legacy_analyzer.run_analysis() para procesar los datos
-        # TODO: Devuelve True si el procesamiento se realiza correctamente
-        if not isinstance(data, list):
-            raise ValueError("Data must be a list of numeric values")
-
-        for item in data:
-            if not isinstance(item, (int, float)) or isinstance(item, bool):
-                raise ValueError("All data items must be numeric")
-
-        self.legacy_analyzer.load_data(data)
-        self.legacy_analyzer.run_analysis()
-        return True
-        
-    def get_results(self):
-        """Get results from the legacy analyzer."""
-        # TODO: Usa legacy_analyzer.fetch_results() para obtener los resultados
-        # TODO: Devuelve un diccionario vacío {} si results es None
-        # TODO: De lo contrario, devuelve los resultados tal como se recibieron
-        results = self.legacy_analyzer.fetch_results()
-        if results is None:
-            return {}
-        return results
-
-class LegacyChartGeneratorAdapter(DataVisualizer):
-    """Adapter for LegacyChartGenerator to work with the DataVisualizer interface."""
-    
-    def __init__(self, chart_type="bar"):
-        # TODO: Crea self.legacy_chart_generator como una instancia de LegacyChartGenerator
-        # TODO: Guarda chart_type como self.chart_type
-        # TODO: Llama a legacy_chart_generator.initialize_chart() con chart_type
-        self.legacy_chart_generator = LegacyChartGenerator()
-        self.chart_type = chart_type
-        self.legacy_chart_generator.initialize_chart(chart_type)
-        
-    def visualize(self, data):
-        """Create visualization using the legacy chart generator."""
-        # TODO: Implementa la validación de datos para garantizar que data sea una lista
-        # TODO: Si no es una lista, lanza ValueError("Data must be a list of numeric values")
-        # TODO: Comprueba que todos los elementos de data sean numéricos (int o float)
-        # TODO: Si algún elemento no es numérico, lanza ValueError("All data items must be numeric")
-        # TODO: Usa legacy_chart_generator.add_data_series() para agregar datos
-        # TODO: Usa legacy_chart_generator.render() para crear el gráfico
-        # TODO: Devuelve el estado de éxito de render()
-        if not isinstance(data, list):
-            raise ValueError("Data must be a list of numeric values")
-
-        for item in data:
-            if not isinstance(item, (int, float)) or isinstance(item, bool):
-                raise ValueError("All data items must be numeric")
-
-        self.legacy_chart_generator.add_data_series(data)
-        return self.legacy_chart_generator.render()
-
-        
-    def export_visualization(self, filename):
-        """Export the visualization to a file using the legacy chart generator."""
-        # TODO: Comprueba si filename termina en '.png', '.jpg' o '.pdf'
-        # TODO: Si no hay una extensión válida, añade '.png' de forma predeterminada
-        # TODO: Usa legacy_chart_generator.save_chart() para guardar el archivo
-        # TODO: Devuelve el estado de éxito de save_chart()
-        if not filename.lower().endswith((".png", ".jpg", ".pdf")):
-            filename += ".png"
-        return self.legacy_chart_generator.save_chart(filename)
-
-class AnalyticsSystem:
-    """Modern analytics system that works with the new interfaces."""
-    
-    def __init__(self, data_processor: DataProcessor, data_visualizer: DataVisualizer):
-        """Initialize with processor and visualizer components."""
-        # TODO: Guarda data_processor como self.processor
-        # TODO: Guarda data_visualizer como self.visualizer
-        self.processor = data_processor
-        self.visualizer = data_visualizer
-        
-    def analyze_and_visualize(self, data, output_file="output.png"):
-        """Process data and create visualization."""
-        # TODO: Usa self.processor.process_data() para procesar los datos de entrada
-        # TODO: Usa self.processor.get_results() para obtener los resultados del análisis
-        # TODO: Usa self.visualizer.visualize() para crear una visualización de los datos
-        # TODO: Usa self.visualizer.export_visualization() para guardar en output_file
-        # TODO: Devuelve un diccionario con las claves "analysis_results" y "visualization_file"
-        # TODO: "analysis_results" debe contener los resultados de processor
-        # TODO: "visualization_file" debe contener el parámetro output_file
-        self.processor.process_data(data)
-        results = self.processor.get_results()
-        
-        self.visualizer.visualize(data)
-        self.visualizer.export_visualization(output_file)
-        
-        return {
-            "analysis_results": results,
-            "visualization_file": output_file
-        }
-        
-    def get_analysis_summary(self):
-        """Get a summary of the analysis results."""
-        # TODO: Obtén los resultados usando self.processor.get_results()
-        # TODO: Si results está vacío o es None, devuelve "No analysis results available"
-        # TODO: Crea una lista de resumen recorriendo los elementos de results
-        # TODO: Para los valores numéricos (int, float), usa el formato "{key}: {value:.2f}"
-        # TODO: Para los demás valores, usa el formato "{key}: {value}"
-        # TODO: Une todos los elementos del resumen con caracteres de nueva línea y devuelve el resultado
-        results = self.processor.get_results()
-        
-        if not results:
-            return "No analysis results available"
-        
-        summary = []
-        for key, value in results.items():
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                summary.append(f"{key}: {value:.2f}")
-            else:
-                summary.append(f"{key}: {value}")
-                
-        return "\n".join(summary)
-
-# Importar todas las clases necesarias
-# from adapters import LegacyDataAnalyzerAdapter, LegacyChartGeneratorAdapter
-# from modern_system import AnalyticsSystem
-
-# Gestor integral de casos de prueba
+# Gestor completo de casos de prueba
 test_case = input()
 
-if test_case == "basic_adapter_test":
-    # Probar la funcionalidad básica del adaptador
-    processor = LegacyDataAnalyzerAdapter()
-    data = [1, 2, 3, 4, 5]
-    processor.process_data(data)
-    results = processor.get_results()
-    print(f"Results: {results}")
-
-elif test_case == "visualizer_adapter_test":
-    # Probar el adaptador del visualizador
-    visualizer = LegacyChartGeneratorAdapter("bar")
-    data = [10, 20, 30, 40, 50]
-    success = visualizer.visualize(data)
-    if success:
-        export_success = visualizer.export_visualization("test_chart.png")
-        print(f"Visualization exported: {export_success}")
-
-elif test_case == "analytics_system_test":
-    # Probar el sistema de análisis completo
-    processor = LegacyDataAnalyzerAdapter()
-    visualizer = LegacyChartGeneratorAdapter("line")
-    system = AnalyticsSystem(processor, visualizer)
+if test_case == "basic_library_creation":
+    library_name = "Test Library"
+    library = Library(library_name)
+    print(library)
     
-    data = [15, 25, 35, 45, 55]
-    result = system.analyze_and_visualize(data, "analytics_output.png")
-    print(f"System result: {result}")
+elif test_case == "library_attributes":
+    library = Library("Test Library")
+    print(f"Name: {library.name}")
+    print(f"Books: {len(library.books)}")
+    print(f"Users: {len(library.users)}")
 
-elif test_case == "validation_error_test":
-    # Probar los errores de validación
-    processor = LegacyDataAnalyzerAdapter()
-    try:
-        processor.process_data("invalid_data")
-        print("Validation failed - should have raised ValueError")
-    except ValueError as e:
-        print(f"Validation error caught: {e}")
+elif test_case == "multiple_libraries":
+    library1 = Library("Library 1")
+    library2 = Library("Library 2")
+    print(library1)
+    print(library2)
 
-elif test_case == "empty_data_test":
-    # Probar con datos vacíos
-    processor = LegacyDataAnalyzerAdapter()
-    try:
-        processor.process_data([])
-        results = processor.get_results()
-        print(f"Empty data results: {results}")
-    except Exception as e:
-        print(f"Empty data error: {e}")
+elif test_case == "empty_name":
+    library = Library("")
+    print(library)
 
-elif test_case == "chart_types_test":
-    # Probar diferentes tipos de gráficos
-    chart_types = ["bar", "line", "pie"]
-    data = [5, 15, 25, 35]
+elif test_case == "special_characters":
+    library = Library("!@#$%^&*()")
+    print(library)
+
+elif test_case == "very_long_name":
+    long_name = "A" * 100
+    library = Library(long_name)
+    print(library)
+
+elif test_case == "add_books_users":
+    library = Library("Test Library")
+    library.books.extend(["Book1", "Book2", "Book3"])
+    library.users.extend(["User1", "User2"])
+    print(library)
+
+elif test_case == "empty_lists":
+    library = Library("Test Library")
+    print(f"Books length: {len(library.books)}")
+    print(f"Users length: {len(library.users)}")
+
+elif test_case == "type_validation":
+    library = Library(123)
+    print(library)
+
+# #----------------------------------------------
+# from abc import ABC, abstractmethod
+
+# class DataProcessor(ABC):
+#     """Modern interface for data processing components."""
     
-    for chart_type in chart_types:
-        visualizer = LegacyChartGeneratorAdapter(chart_type)
-        success = visualizer.visualize(data)
-        print(f"{chart_type} chart created: {success}")
+#     @abstractmethod
+#     def process_data(self, data):
+#         """Process the provided data."""
+#         pass
+        
+#     @abstractmethod
+#     def get_results(self):
+#         """Retrieve the processed results."""
+#         pass
 
-elif test_case == "file_extension_test":
-    # Probar el manejo de extensiones de archivo
-    visualizer = LegacyChartGeneratorAdapter()
-    data = [1, 2, 3, 4]
-    visualizer.visualize(data)
-    
-    # Probar varios formatos de nombres de archivo
-    filenames = ["test", "test.jpg", "test.pdf", "test.png"]
-    for filename in filenames:
-        success = visualizer.export_visualization(filename)
-        print(f"Export '{filename}': {success}")
 
-elif test_case == "summary_test":
-    # Probar el resumen del análisis
-    processor = LegacyDataAnalyzerAdapter()
-    visualizer = LegacyChartGeneratorAdapter()
-    system = AnalyticsSystem(processor, visualizer)
+# class DataVisualizer(ABC):
+#     """Modern interface for data visualization components."""
     
-    data = [10, 20, 30, 40, 50, 60]
-    system.analyze_and_visualize(data)
-    summary = system.get_analysis_summary()
-    print("Analysis Summary:")
-    print(summary)
+#     @abstractmethod
+#     def visualize(self, data):
+#         """Create a visualization of the data."""
+#         pass
+        
+#     @abstractmethod
+#     def export_visualization(self, filename):
+#         """Export the visualization to a file."""
+#         pass
 
-elif test_case == "mixed_data_test":
-    # Probar con datos numéricos mixtos
-    processor = LegacyDataAnalyzerAdapter()
-    data = [1.5, 2, 3.7, 4, 5.2]
-    processor.process_data(data)
-    results = processor.get_results()
-    print(f"Mixed data results: {results}")
+# # Este archivo simula un sistema heredado con interfaces incompatibles
+# # NO MODIFIQUES ESTE ARCHIVO: representa código que no puedes cambiar
 
-elif test_case == "invalid_numeric_test":
-    # Prueba con datos numéricos no válidos
-    processor = LegacyDataAnalyzerAdapter()
-    try:
-        processor.process_data([1, 2, "three", 4, 5])
-        print("Validation failed - should have raised ValueError")
-    except ValueError as e:
-        print(f"Invalid numeric data error: {e}")
+# class LegacyDataAnalyzer:
+#     """Legacy class for data analysis with incompatible interface."""
+    
+#     def __init__(self):
+#         self.data = None
+#         self.analysis_complete = False
+#         self.results = {}
+    
+#     def load_data(self, data_points):
+#         """Load data into the analyzer."""
+#         self.data = data_points
+#         print("Legacy analyzer: Data loaded successfully")
+#         return True
+    
+#     def run_analysis(self):
+#         """Run the analysis process."""
+#         if not self.data:
+#             print("Legacy analyzer: No data to analyze")
+#             return False
+            
+#         # Simular el análisis
+#         self.results = {
+#             'mean': sum(self.data) / len(self.data),
+#             'max': max(self.data),
+#             'min': min(self.data)
+#         }
+#         self.analysis_complete = True
+#         print("Legacy analyzer: Analysis complete")
+#         return True
+    
+#     def fetch_results(self):
+#         """Get the analysis results."""
+#         if not self.analysis_complete:
+#             print("Legacy analyzer: Analysis not yet complete")
+#             return None
+#         return self.results
 
-elif test_case == "no_results_summary_test":
-    # Prueba el resumen sin resultados
-    processor = LegacyDataAnalyzerAdapter()
-    visualizer = LegacyChartGeneratorAdapter()
-    system = AnalyticsSystem(processor, visualizer)
+# class LegacyChartGenerator:
+#     """Legacy class for chart generation with incompatible interface."""
     
-    summary = system.get_analysis_summary()
-    print(f"No results summary: {summary}")
+#     def __init__(self):
+#         self.chart_data = None
+#         self.chart_type = None
+#         self.chart_created = False
+    
+#     def initialize_chart(self, chart_type):
+#         """Set up the chart with a specific type."""
+#         self.chart_type = chart_type
+#         self.chart_created = False
+#         print(f"Legacy chart generator: Initialized {chart_type} chart")
+    
+#     def add_data_series(self, data):
+#         """Add data to the chart."""
+#         self.chart_data = data
+#         print("Legacy chart generator: Data series added")
+    
+#     def render(self):
+#         """Generate the chart."""
+#         if not self.chart_type or self.chart_data is None:
+#             print("Legacy chart generator: Cannot render without chart type and data")
+#             return False
+            
+#         self.chart_created = True
+#         print(f"Legacy chart generator: {self.chart_type} chart rendered with {len(self.chart_data)} data points")
+#         return True
+    
+#     def save_chart(self, file_path):
+#         """Save the chart to a file."""
+#         if not self.chart_created:
+#             print("Legacy chart generator: No chart to save")
+#             return False
+            
+#         print(f"Legacy chart generator: Chart saved to {file_path}")
+#         return True
 
-elif test_case == "large_dataset_test":
-    # Prueba con un conjunto de datos más grande
-    processor = LegacyDataAnalyzerAdapter()
-    data = list(range(1, 101))  # 1 a 100
-    processor.process_data(data)
-    results = processor.get_results()
-    print(f"Large dataset - Mean: {results.get('mean', 'N/A'):.2f}")
-    print(f"Large dataset - Min: {results.get('min', 'N/A')}")
-    print(f"Large dataset - Max: {results.get('max', 'N/A')}")
+# # from interfaces import DataProcessor, DataVisualizer
+# # from legacy_system import LegacyDataAnalyzer, LegacyChartGenerator
 
-elif test_case == "complete_workflow_test":
-    # Prueba el flujo de trabajo completo con múltiples operaciones
-    processor = LegacyDataAnalyzerAdapter()
-    bar_visualizer = LegacyChartGeneratorAdapter("bar")
-    line_visualizer = LegacyChartGeneratorAdapter("line")
+# class LegacyDataAnalyzerAdapter(DataProcessor):
+#     """Adapter for LegacyDataAnalyzer to work with the DataProcessor interface."""
     
-    data = [12, 18, 25, 32, 28, 35, 42]
-    
-    # Crea sistemas de análisis con distintos visualizadores
-    bar_system = AnalyticsSystem(processor, bar_visualizer)
-    line_system = AnalyticsSystem(LegacyDataAnalyzerAdapter(), line_visualizer)
-    
-    # Ejecuta los análisis
-    bar_result = bar_system.analyze_and_visualize(data, "bar_chart.png")
-    line_result = line_system.analyze_and_visualize(data, "line_chart.png")
-    
-    print("Complete workflow test completed")
-    print(f"Bar chart result: {bar_result['visualization_file']}")
-    print(f"Line chart result: {line_result['visualization_file']}")
-    
-    # Obtén los resúmenes
-    print("Bar system summary:")
-    print(bar_system.get_analysis_summary())
-    print("Line system summary:")
-    print(line_system.get_analysis_summary())
+#     def __init__(self):
+#         # TODO: Initialize el adaptador con una instancia de LegacyDataAnalyzer
+#         # TODO: Crea self.legacy_analyzer como un objeto LegacyDataAnalyzer
+#         self.legacy_analyzer = LegacyDataAnalyzer()
+        
+#     def process_data(self, data):
+#         """Process data using the legacy analyzer."""
+#         # TODO: Implementa la validación de datos para garantizar que data sea una lista
+#         # TODO: Si no es una lista, lanza ValueError("Data must be a list of numeric values")
+#         # TODO: Comprueba que todos los elementos de data sean numéricos (int o float)
+#         # TODO: Si algún elemento no es numérico, lanza ValueError("All data items must be numeric")
+#         # TODO: Usa legacy_analyzer.load_data() para cargar los datos
+#         # TODO: Usa legacy_analyzer.run_analysis() para procesar los datos
+#         # TODO: Devuelve True si el procesamiento se realiza correctamente
+#         if not isinstance(data, list):
+#             raise ValueError("Data must be a list of numeric values")
 
+#         for item in data:
+#             if not isinstance(item, (int, float)) or isinstance(item, bool):
+#                 raise ValueError("All data items must be numeric")
+
+#         self.legacy_analyzer.load_data(data)
+#         self.legacy_analyzer.run_analysis()
+#         return True
+        
+#     def get_results(self):
+#         """Get results from the legacy analyzer."""
+#         # TODO: Usa legacy_analyzer.fetch_results() para obtener los resultados
+#         # TODO: Devuelve un diccionario vacío {} si results es None
+#         # TODO: De lo contrario, devuelve los resultados tal como se recibieron
+#         results = self.legacy_analyzer.fetch_results()
+#         if results is None:
+#             return {}
+#         return results
+
+# class LegacyChartGeneratorAdapter(DataVisualizer):
+#     """Adapter for LegacyChartGenerator to work with the DataVisualizer interface."""
+    
+#     def __init__(self, chart_type="bar"):
+#         # TODO: Crea self.legacy_chart_generator como una instancia de LegacyChartGenerator
+#         # TODO: Guarda chart_type como self.chart_type
+#         # TODO: Llama a legacy_chart_generator.initialize_chart() con chart_type
+#         self.legacy_chart_generator = LegacyChartGenerator()
+#         self.chart_type = chart_type
+#         self.legacy_chart_generator.initialize_chart(chart_type)
+        
+#     def visualize(self, data):
+#         """Create visualization using the legacy chart generator."""
+#         # TODO: Implementa la validación de datos para garantizar que data sea una lista
+#         # TODO: Si no es una lista, lanza ValueError("Data must be a list of numeric values")
+#         # TODO: Comprueba que todos los elementos de data sean numéricos (int o float)
+#         # TODO: Si algún elemento no es numérico, lanza ValueError("All data items must be numeric")
+#         # TODO: Usa legacy_chart_generator.add_data_series() para agregar datos
+#         # TODO: Usa legacy_chart_generator.render() para crear el gráfico
+#         # TODO: Devuelve el estado de éxito de render()
+#         if not isinstance(data, list):
+#             raise ValueError("Data must be a list of numeric values")
+
+#         for item in data:
+#             if not isinstance(item, (int, float)) or isinstance(item, bool):
+#                 raise ValueError("All data items must be numeric")
+
+#         self.legacy_chart_generator.add_data_series(data)
+#         return self.legacy_chart_generator.render()
+
+        
+#     def export_visualization(self, filename):
+#         """Export the visualization to a file using the legacy chart generator."""
+#         # TODO: Comprueba si filename termina en '.png', '.jpg' o '.pdf'
+#         # TODO: Si no hay una extensión válida, añade '.png' de forma predeterminada
+#         # TODO: Usa legacy_chart_generator.save_chart() para guardar el archivo
+#         # TODO: Devuelve el estado de éxito de save_chart()
+#         if not filename.lower().endswith((".png", ".jpg", ".pdf")):
+#             filename += ".png"
+#         return self.legacy_chart_generator.save_chart(filename)
+
+# class AnalyticsSystem:
+#     """Modern analytics system that works with the new interfaces."""
+    
+#     def __init__(self, data_processor: DataProcessor, data_visualizer: DataVisualizer):
+#         """Initialize with processor and visualizer components."""
+#         # TODO: Guarda data_processor como self.processor
+#         # TODO: Guarda data_visualizer como self.visualizer
+#         self.processor = data_processor
+#         self.visualizer = data_visualizer
+        
+#     def analyze_and_visualize(self, data, output_file="output.png"):
+#         """Process data and create visualization."""
+#         # TODO: Usa self.processor.process_data() para procesar los datos de entrada
+#         # TODO: Usa self.processor.get_results() para obtener los resultados del análisis
+#         # TODO: Usa self.visualizer.visualize() para crear una visualización de los datos
+#         # TODO: Usa self.visualizer.export_visualization() para guardar en output_file
+#         # TODO: Devuelve un diccionario con las claves "analysis_results" y "visualization_file"
+#         # TODO: "analysis_results" debe contener los resultados de processor
+#         # TODO: "visualization_file" debe contener el parámetro output_file
+#         self.processor.process_data(data)
+#         results = self.processor.get_results()
+        
+#         self.visualizer.visualize(data)
+#         self.visualizer.export_visualization(output_file)
+        
+#         return {
+#             "analysis_results": results,
+#             "visualization_file": output_file
+#         }
+        
+#     def get_analysis_summary(self):
+#         """Get a summary of the analysis results."""
+#         # TODO: Obtén los resultados usando self.processor.get_results()
+#         # TODO: Si results está vacío o es None, devuelve "No analysis results available"
+#         # TODO: Crea una lista de resumen recorriendo los elementos de results
+#         # TODO: Para los valores numéricos (int, float), usa el formato "{key}: {value:.2f}"
+#         # TODO: Para los demás valores, usa el formato "{key}: {value}"
+#         # TODO: Une todos los elementos del resumen con caracteres de nueva línea y devuelve el resultado
+#         results = self.processor.get_results()
+        
+#         if not results:
+#             return "No analysis results available"
+        
+#         summary = []
+#         for key, value in results.items():
+#             if isinstance(value, (int, float)) and not isinstance(value, bool):
+#                 summary.append(f"{key}: {value:.2f}")
+#             else:
+#                 summary.append(f"{key}: {value}")
+                
+#         return "\n".join(summary)
+
+# # Importar todas las clases necesarias
+# # from adapters import LegacyDataAnalyzerAdapter, LegacyChartGeneratorAdapter
+# # from modern_system import AnalyticsSystem
+
+# # Gestor integral de casos de prueba
+# test_case = input()
+
+# if test_case == "basic_adapter_test":
+#     # Probar la funcionalidad básica del adaptador
+#     processor = LegacyDataAnalyzerAdapter()
+#     data = [1, 2, 3, 4, 5]
+#     processor.process_data(data)
+#     results = processor.get_results()
+#     print(f"Results: {results}")
+
+# elif test_case == "visualizer_adapter_test":
+#     # Probar el adaptador del visualizador
+#     visualizer = LegacyChartGeneratorAdapter("bar")
+#     data = [10, 20, 30, 40, 50]
+#     success = visualizer.visualize(data)
+#     if success:
+#         export_success = visualizer.export_visualization("test_chart.png")
+#         print(f"Visualization exported: {export_success}")
+
+# elif test_case == "analytics_system_test":
+#     # Probar el sistema de análisis completo
+#     processor = LegacyDataAnalyzerAdapter()
+#     visualizer = LegacyChartGeneratorAdapter("line")
+#     system = AnalyticsSystem(processor, visualizer)
+    
+#     data = [15, 25, 35, 45, 55]
+#     result = system.analyze_and_visualize(data, "analytics_output.png")
+#     print(f"System result: {result}")
+
+# elif test_case == "validation_error_test":
+#     # Probar los errores de validación
+#     processor = LegacyDataAnalyzerAdapter()
+#     try:
+#         processor.process_data("invalid_data")
+#         print("Validation failed - should have raised ValueError")
+#     except ValueError as e:
+#         print(f"Validation error caught: {e}")
+
+# elif test_case == "empty_data_test":
+#     # Probar con datos vacíos
+#     processor = LegacyDataAnalyzerAdapter()
+#     try:
+#         processor.process_data([])
+#         results = processor.get_results()
+#         print(f"Empty data results: {results}")
+#     except Exception as e:
+#         print(f"Empty data error: {e}")
+
+# elif test_case == "chart_types_test":
+#     # Probar diferentes tipos de gráficos
+#     chart_types = ["bar", "line", "pie"]
+#     data = [5, 15, 25, 35]
+    
+#     for chart_type in chart_types:
+#         visualizer = LegacyChartGeneratorAdapter(chart_type)
+#         success = visualizer.visualize(data)
+#         print(f"{chart_type} chart created: {success}")
+
+# elif test_case == "file_extension_test":
+#     # Probar el manejo de extensiones de archivo
+#     visualizer = LegacyChartGeneratorAdapter()
+#     data = [1, 2, 3, 4]
+#     visualizer.visualize(data)
+    
+#     # Probar varios formatos de nombres de archivo
+#     filenames = ["test", "test.jpg", "test.pdf", "test.png"]
+#     for filename in filenames:
+#         success = visualizer.export_visualization(filename)
+#         print(f"Export '{filename}': {success}")
+
+# elif test_case == "summary_test":
+#     # Probar el resumen del análisis
+#     processor = LegacyDataAnalyzerAdapter()
+#     visualizer = LegacyChartGeneratorAdapter()
+#     system = AnalyticsSystem(processor, visualizer)
+    
+#     data = [10, 20, 30, 40, 50, 60]
+#     system.analyze_and_visualize(data)
+#     summary = system.get_analysis_summary()
+#     print("Analysis Summary:")
+#     print(summary)
+
+# elif test_case == "mixed_data_test":
+#     # Probar con datos numéricos mixtos
+#     processor = LegacyDataAnalyzerAdapter()
+#     data = [1.5, 2, 3.7, 4, 5.2]
+#     processor.process_data(data)
+#     results = processor.get_results()
+#     print(f"Mixed data results: {results}")
+
+# elif test_case == "invalid_numeric_test":
+#     # Prueba con datos numéricos no válidos
+#     processor = LegacyDataAnalyzerAdapter()
+#     try:
+#         processor.process_data([1, 2, "three", 4, 5])
+#         print("Validation failed - should have raised ValueError")
+#     except ValueError as e:
+#         print(f"Invalid numeric data error: {e}")
+
+# elif test_case == "no_results_summary_test":
+#     # Prueba el resumen sin resultados
+#     processor = LegacyDataAnalyzerAdapter()
+#     visualizer = LegacyChartGeneratorAdapter()
+#     system = AnalyticsSystem(processor, visualizer)
+    
+#     summary = system.get_analysis_summary()
+#     print(f"No results summary: {summary}")
+
+# elif test_case == "large_dataset_test":
+#     # Prueba con un conjunto de datos más grande
+#     processor = LegacyDataAnalyzerAdapter()
+#     data = list(range(1, 101))  # 1 a 100
+#     processor.process_data(data)
+#     results = processor.get_results()
+#     print(f"Large dataset - Mean: {results.get('mean', 'N/A'):.2f}")
+#     print(f"Large dataset - Min: {results.get('min', 'N/A')}")
+#     print(f"Large dataset - Max: {results.get('max', 'N/A')}")
+
+# elif test_case == "complete_workflow_test":
+#     # Prueba el flujo de trabajo completo con múltiples operaciones
+#     processor = LegacyDataAnalyzerAdapter()
+#     bar_visualizer = LegacyChartGeneratorAdapter("bar")
+#     line_visualizer = LegacyChartGeneratorAdapter("line")
+    
+#     data = [12, 18, 25, 32, 28, 35, 42]
+    
+#     # Crea sistemas de análisis con distintos visualizadores
+#     bar_system = AnalyticsSystem(processor, bar_visualizer)
+#     line_system = AnalyticsSystem(LegacyDataAnalyzerAdapter(), line_visualizer)
+    
+#     # Ejecuta los análisis
+#     bar_result = bar_system.analyze_and_visualize(data, "bar_chart.png")
+#     line_result = line_system.analyze_and_visualize(data, "line_chart.png")
+    
+#     print("Complete workflow test completed")
+#     print(f"Bar chart result: {bar_result['visualization_file']}")
+#     print(f"Line chart result: {line_result['visualization_file']}")
+    
+#     # Obtén los resúmenes
+#     print("Bar system summary:")
+#     print(bar_system.get_analysis_summary())
+#     print("Line system summary:")
+#     print(line_system.get_analysis_summary())
 
 #----------------------------------------
 # class Subject:
