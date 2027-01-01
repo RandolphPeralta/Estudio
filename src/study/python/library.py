@@ -131,8 +131,10 @@ class MemoryRAM(IPersistence[T], Generic[T]):
         self.memory: list[T] = []
 
     def create(self, some: T) -> bool:
+        # self.memory.append(some)
+        # return len(self.memory) > 0
         self.memory.append(some)
-        return len(self.memory) > 0
+        return some in self.memory
 
     def delete(self, id: str) -> bool:
 
