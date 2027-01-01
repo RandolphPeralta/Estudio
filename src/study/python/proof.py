@@ -1,69 +1,280 @@
+class User:
+    def __init__(self, user_id, name):
+        self.user_id = user_id
+        self.name = name
+        self.books_borrowed = []
+    
+    def __str__(self):
+        return f"User: {self.name} (ID: {self.user_id}) - Books borrowed: {len(self.books_borrowed)}"
+
+class Book:
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        self.available = True
+        self.borrower = None
+    
+    def __str__(self):
+        status = "Available" if self.available else "Not Available"
+        return f"{self.title} by {self.author} (ISBN: {self.isbn}) - {status}"
+
 class Library:
     def __init__(self, name):
-        # TODO: Inicializa la clase Library con el parámetro name proporcionado
-        # TODO: Guarda el parámetro name como un atributo de instancia llamado 'name'
-        # TODO: Inicializa una lista vacía llamada 'books' como atributo de instancia
-        # TODO: Inicializa una lista vacía llamada 'users' como atributo de instancia
         self.name = name
         self.books = []
         self.users = []
         
+    def add_book(self, book):
+        self.books.append(book)
+    
+    def add_user(self, user):
+        self.users.append(user)
+    
+    def borrow_book(self, book_isbn, user_id):
+        # Busca el libro y el usuario
+        book = next((book for book in self.books if book.isbn == book_isbn), None)
+        user = next((user for user in self.users if user.user_id == user_id), None)
+        
+        # Comprueba si el libro y el usuario existen y si el libro está disponible
+        if not book:
+            return "Book not found"
+        if not user:
+            return "User not found"
+        if not book.available:
+            return "Book is not available"
+        
+        # Actualiza el libro y el usuario
+        book.available = False
+        book.borrower = user
+        user.books_borrowed.append(book)
+        
+        return "Book borrowed successfully"
+    
+    def search_by_title(self, title):
+        return [book for book in self.books if title.lower() in book.title.lower()]
+    
+    # TODO: Implementa el método get_statistics que devuelve un diccionario con las siguientes estadísticas:
+    # - "total_books": el número total de libros en la biblioteca
+    # - "available_books": el número de libros disponibles para préstamo
+    # - "borrowed_books": el número de libros que están prestados actualmente
+    # - "total_users": el número total de usuarios en la biblioteca
+    # - "users_with_books": el número de usuarios que han tomado prestado al menos un libro
+    def get_statistics(self):
+        # TODO: Calcula total_books como la longitud de la lista books
+        # TODO: Calcula available_books contando los libros en los que available es True
+        # TODO: Calcula borrowed_books restando available_books de total_books
+        # TODO: Calcula total_users como la longitud de la lista users
+        # TODO: Calcula users_with_books contando los usuarios cuya lista books_borrowed no esté vacía
+        # TODO: Devuelve un diccionario con todas estas estadísticas
+        total_books = len(self.books)
+        available_books = sum(1 for book in self.books if book.available)
+        borrowed_books = total_books - available_books
+        total_users = len(self.users)
+        users_with_books = sum(1 for user in self.users if user.books_borrowed)
+
+        return {
+            "Total Books": {total_books},
+            "Available Books": {available_books},
+            "Borrowed Books": {borrowed_books},
+            "Total Users": {total_users},
+            "Users with Books": {users_with_books}
+        }
+        
     def __str__(self):
-        # TODO: Implementa el método de representación como cadena
-        # TODO: Devuelve una cadena con formato que incluya:
-        #       - El nombre de la biblioteca
-        #       - El número de libros (usa len(self.books))
-        #       - El número de usuarios (usa len(self.users))
-        # TODO: El formato debe ser: "[name] Library with [number of books] books and [number of users] users"
         return f"{self.name} Library with {len(self.books)} books and {len(self.users)} users"
 
-# Gestor completo de casos de prueba
+# Gestor de casos de prueba
 test_case = input()
 
-if test_case == "basic_library_creation":
-    library_name = "Test Library"
-    library = Library(library_name)
-    print(library)
+if test_case == "empty_library":
+    library = Library("Empty Library")
+    stats = library.get_statistics()
     
-elif test_case == "library_attributes":
-    library = Library("Test Library")
-    print(f"Name: {library.name}")
-    print(f"Books: {len(library.books)}")
-    print(f"Users: {len(library.users)}")
+    print(f"Total Books: {stats['total_books']}")
+    print(f"Available Books: {stats['available_books']}")
+    print(f"Borrowed Books: {stats['borrowed_books']}")
+    print(f"Total Users: {stats['total_users']}")
+    print(f"Users with Books: {stats['users_with_books']}")
 
-elif test_case == "multiple_libraries":
-    library1 = Library("Library 1")
-    library2 = Library("Library 2")
-    print(library1)
-    print(library2)
+elif test_case == "with_borrowed_books":
+    library = Library("Community Library")
+    
+    # Añadir libros y usuarios
+    library.add_book(Book("The Great Gatsby", "F. Scott Fitzgerald", "123456"))
+    library.add_book(Book("To Kill a Mockingbird", "Harper Lee", "789012"))
+    library.add_book(Book("1984", "George Orwell", "345678"))
+    
+    library.add_user(User("U001", "Alice"))
+    library.add_user(User("U002", "Bob"))
+    library.add_user(User("U003", "Charlie"))
+    
+    # Tomar prestados algunos libros
+    library.borrow_book("123456", "U001")
+    library.borrow_book("789012", "U001") # Alice toma prestados 2 libros
+    library.borrow_book("345678", "U002") # Bob toma prestado 1 libro
+    
+    stats = library.get_statistics()
+    print(f"Total Books: {stats['total_books']}")
+    print(f"Available Books: {stats['available_books']}")
+    print(f"Borrowed Books: {stats['borrowed_books']}")
+    print(f"Total Users: {stats['total_users']}")
+    print(f"Users with Books: {stats['users_with_books']}")
 
-elif test_case == "empty_name":
-    library = Library("")
-    print(library)
+elif test_case == "return_books":
+    library = Library("Return Test Library")
+    
+    # Añadir libros y usuarios
+    library.add_book(Book("Python Programming", "John Smith", "111222"))
+    library.add_book(Book("Data Structures", "Jane Doe", "333444"))
+    
+    library.add_user(User("U101", "David"))
+    library.add_user(User("U102", "Emma"))
+    
+    # Tomar prestado un libro
+    library.borrow_book("111222", "U101")
+    
+    # Obtener estadísticas antes de devolver el libro
+    stats_before = library.get_statistics()
+    print("Before returning:")
+    print(f"Total Books: {stats_before['total_books']}")
+    print(f"Available Books: {stats_before['available_books']}")
+    print(f"Borrowed Books: {stats_before['borrowed_books']}")
+    print(f"Users with Books: {stats_before['users_with_books']}")
+    
+    # Implementación de la devolución del libro (estaría en la clase Library)
+    book = next((book for book in library.books if book.isbn == "111222"), None)
+    user = next((user for user in library.users if user.user_id == "U101"), None)
+    
+    if book and user:
+        book.available = True
+        book.borrower = None
+        user.books_borrowed.remove(book)
+        print("Book returned successfully")
+    
+    # Obtener estadísticas después de devolver el libro
+    stats_after = library.get_statistics()
+    print("\
+After returning:")
+    print(f"Total Books: {stats_after['total_books']}")
+    print(f"Available Books: {stats_after['available_books']}")
+    print(f"Borrowed Books: {stats_after['borrowed_books']}")
+    print(f"Users with Books: {stats_after['users_with_books']}")
 
-elif test_case == "special_characters":
-    library = Library("!@#$%^&*()")
-    print(library)
+elif test_case == "edge_cases":
+    # Biblioteca vacía
+    empty_library = Library("Empty Library")
+    empty_stats = empty_library.get_statistics()
+    print("Empty library statistics:")
+    print(f"Total Books: {empty_stats['total_books']}")
+    print(f"Available Books: {empty_stats['available_books']}")
+    print(f"Borrowed Books: {empty_stats['borrowed_books']}")
+    print(f"Total Users: {empty_stats['total_users']}")
+    print(f"Users with Books: {empty_stats['users_with_books']}")
+    
+    # Libros, pero ningún usuario
+    books_only = Library("Books Only")
+    books_only.add_book(Book("Book 1", "Author 1", "B001"))
+    books_only.add_book(Book("Book 2", "Author 2", "B002"))
+    books_stats = books_only.get_statistics()
+    print("\
+Library with books but no users:")
+    print(f"Total Books: {books_stats['total_books']}")
+    print(f"Available Books: {books_stats['available_books']}")
+    print(f"Total Users: {books_stats['total_users']}")
+    print(f"Users with Books: {books_stats['users_with_books']}")
+    
+    # Usuarios, pero ningún libro
+    users_only = Library("Users Only")
+    users_only.add_user(User("U201", "User 1"))
+    users_only.add_user(User("U202", "User 2"))
+    users_stats = users_only.get_statistics()
+    print("\
+Library with users but no books:")
+    print(f"Total Books: {users_stats['total_books']}")
+    print(f"Available Books: {users_stats['available_books']}")
+    print(f"Total Users: {users_stats['total_users']}")
+    print(f"Users with Books: {users_stats['users_with_books']}")
+    
+    # Casos de error
+    error_library = Library("Error Test")
+    error_library.add_book(Book("Error Book", "Error Author", "E001"))
+    error_library.add_user(User("E101", "Error User"))
+    
+    print("\
+Error cases:")
+    print(f"Borrow non-existent book: {error_library.borrow_book('NONEXISTENT', 'E101')}")
+    print(f"Borrow with non-existent user: {error_library.borrow_book('E001', 'NONEXISTENT')}")
 
-elif test_case == "very_long_name":
-    long_name = "A" * 100
-    library = Library(long_name)
-    print(library)
+elif test_case == "large_library":
+    large_library = Library("Large Library")
+    
+    # Añade 100 libros
+    for i in range(1, 101):
+        large_library.add_book(Book(f"Book {i}", f"Author {i}", f"ISBN{i:06d}"))
+    
+    # Añade 100 usuarios
+    for i in range(1, 101):
+        large_library.add_user(User(f"U{i:03d}", f"User {i}"))
+    
+    # Haz que 50 usuarios pidan libros prestados
+    for i in range(1, 51):
+        large_library.borrow_book(f"ISBN{i:06d}", f"U{i:03d}")
+    
+    # Haz que algunos usuarios pidan varios libros prestados
+    for i in range(1, 11):
+        large_library.borrow_book(f"ISBN{i+50:06d}", f"U{i:03d}")
+    
+    stats = large_library.get_statistics()
+    print("Large library statistics:")
+    print(f"Total Books: {stats['total_books']}")
+    print(f"Available Books: {stats['available_books']}")
+    print(f"Borrowed Books: {stats['borrowed_books']}")
+    print(f"Total Users: {stats['total_users']}")
+    print(f"Users with Books: {stats['users_with_books']}")
+    
+    # Verifica los cálculos
+    print("\
+Verification:")
+    print(f"Total books should be 100: {stats['total_books'] == 100}")
+    print(f"Borrowed books should be 60: {stats['borrowed_books'] == 60}")
+    print(f"Available books should be 40: {stats['available_books'] == 40}")
+    print(f"Users with books should be 50: {stats['users_with_books'] == 50}")
 
-elif test_case == "add_books_users":
-    library = Library("Test Library")
-    library.books.extend(["Book1", "Book2", "Book3"])
-    library.users.extend(["User1", "User2"])
-    print(library)
-
-elif test_case == "empty_lists":
-    library = Library("Test Library")
-    print(f"Books length: {len(library.books)}")
-    print(f"Users length: {len(library.users)}")
-
-elif test_case == "type_validation":
-    library = Library(123)
-    print(library)
+elif test_case == "statistics_accuracy":
+    accuracy_library = Library("Accuracy Test")
+    
+    # Añade exactamente 10 libros
+    for i in range(1, 11):
+        accuracy_library.add_book(Book(f"Book {i}", f"Author {i}", f"A{i:03d}"))
+    
+    # Añade exactamente 5 usuarios
+    for i in range(1, 6):
+        accuracy_library.add_user(User(f"AU{i}", f"Accuracy User {i}"))
+    
+    # Todavía no se ha prestado ningún libro
+    stats1 = accuracy_library.get_statistics()
+    print("Initial state:")
+    print(f"Total Books: {stats1['total_books']} (Expected: 10)")
+    print(f"Available Books: {stats1['available_books']} (Expected: 10)")
+    print(f"Borrowed Books: {stats1['borrowed_books']} (Expected: 0)")
+    print(f"Total Users: {stats1['total_users']} (Expected: 5)")
+    print(f"Users with Books: {stats1['users_with_books']} (Expected: 0)")
+    
+    # Haz que 3 usuarios pidan libros prestados
+    accuracy_library.borrow_book("A001", "AU1")
+    accuracy_library.borrow_book("A002", "AU1")  # El usuario 1 pide 2 libros prestados
+    accuracy_library.borrow_book("A003", "AU2")  # El usuario 2 pide 1 libro prestado
+    accuracy_library.borrow_book("A004", "AU3")  # El usuario 3 toma prestado 1 libro
+    
+    stats2 = accuracy_library.get_statistics()
+    print("\
+After borrowing:")
+    print(f"Total Books: {stats2['total_books']} (Expected: 10)")
+    print(f"Available Books: {stats2['available_books']} (Expected: 6)")
+    print(f"Borrowed Books: {stats2['borrowed_books']} (Expected: 4)")
+    print(f"Total Users: {stats2['total_users']} (Expected: 5)")
+    print(f"Users with Books: {stats2['users_with_books']} (Expected: 3)")
 
 # #----------------------------------------------
 # from abc import ABC, abstractmethod
